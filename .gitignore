@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Mono / C# (jika ada)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Blender backup & temporary files
+*.blend1
+*.blend2
+*.blend@
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
