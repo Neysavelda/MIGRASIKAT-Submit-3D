@@ -1,19 +1,9 @@
 [gd_scene format=3 uid="uid://dhubfro4fwxnk"]
 
 [ext_resource type="Script" uid="uid://cjrmvkb580yxp" path="res://scripts/Player.cs" id="1_wr5hl"]
+[ext_resource type="PackedScene" uid="uid://s8wlxe2d7cf6" path="res://assets/models/mahasiswa_x.glb" id="2_gfjak"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jw0cd"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jw0cd"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_koqh4"]
-albedo_color = Color(0.039215688, 0.25490198, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jw0cd"]
-size = Vector3(0.5, 0.2, 0.35)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_721ml"]
-albedo_color = Color(1, 1, 0.19607843, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=978091681]
 collision_layer = 2
@@ -23,12 +13,4 @@ script = ExtResource("1_wr5hl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_jw0cd")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=345706015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_jw0cd")
-surface_material_override/0 = SubResource("StandardMaterial3D_koqh4")
-
-[node name="FaceIndicator" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1065867952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
-mesh = SubResource("BoxMesh_jw0cd")
-surface_material_override/0 = SubResource("StandardMaterial3D_721ml")
+[node name="mahasiswa_x2" parent="." unique_id=444977830 instance=ExtResource("2_gfjak")]
