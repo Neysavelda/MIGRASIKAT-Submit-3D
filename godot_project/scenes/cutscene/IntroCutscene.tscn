@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://blw43aa1ot33"]
+
+[ext_resource type="Script" uid="uid://dpspr62ps24j0" path="res://scenes/cutscene/IntroCutscene.cs" id="1_r3fav"]
+[ext_resource type="Texture2D" uid="uid://b15l5gnxlp6ny" path="res://assets/cutscene/cutscene_01.png" id="2_kniak"]
+[ext_resource type="Texture2D" uid="uid://j667nmsthf0h" path="res://assets/cutscene/cutscene_02.png" id="3_v1ora"]
+[ext_resource type="Texture2D" uid="uid://dwqqli2ul35iv" path="res://assets/cutscene/cutscene_03.png" id="4_as8q8"]
+[ext_resource type="Texture2D" uid="uid://dul6v8bhp8iun" path="res://assets/cutscene/cutscene_04.png" id="5_a6vn8"]
+[ext_resource type="AudioStream" uid="uid://mnfsxaxhnclw" path="res://assets/audio/Alarm.mp3" id="6_v1ora"]
+[ext_resource type="AudioStream" uid="uid://cv2st1ng67cfo" path="res://assets/audio/bgm_intro.mp3" id="7_as8q8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jw0cd"]
+font_size = 28
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="IntroCutscene" type="Control" unique_id=1046942642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r3fav")
+Slides = Array[Texture2D]([ExtResource("2_kniak"), ExtResource("3_v1ora"), ExtResource("4_as8q8"), ExtResource("5_a6vn8")])
+Subtitles = Array[String](["Hmmm....", "WADUH!! Ketiduran!!", "Duh tugas belom dikumpulin! Harus buru-buru ke kampus sekarang!", "Kampus masih dijaga satpam... jangan sampai ketahuan!"])
+
+[node name="Background" type="ColorRect" parent="." unique_id=1236429739]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SlideImage" type="TextureRect" parent="." unique_id=1860296174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SubtitleLabel" type="Label" parent="." unique_id=401902282]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -78.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_jw0cd")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=188194270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipButton" type="Button" parent="." unique_id=162982006]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -78.0
+offset_bottom = 44.0
+grow_horizontal = 0
+text = "SKIP"
+
+[node name="AlarmAudio" type="AudioStreamPlayer" parent="." unique_id=228580904]
+stream = ExtResource("6_v1ora")
+volume_db = -1.0
+
+[node name="BgmAudio" type="AudioStreamPlayer" parent="." unique_id=910187827]
+stream = ExtResource("7_as8q8")
+volume_db = -9.0
