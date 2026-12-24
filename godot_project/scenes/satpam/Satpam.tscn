@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ncwtiqpc2p3o"]
+
+[ext_resource type="PackedScene" uid="uid://muolhl3wr6ct" path="res://assets/models/satpam_body.glb" id="1_x3ahs"]
+[ext_resource type="PackedScene" uid="uid://tyhkt7rv1goh" path="res://assets/models/topi_satpam.glb" id="2_787if"]
+[ext_resource type="PackedScene" uid="uid://chttv1v8bct62" path="res://assets/models/senter_satpam.glb" id="3_1wow6"]
+[ext_resource type="Script" uid="uid://cv1r1xwq7y4dt" path="res://scenes/satpam/SatpamSenter.cs" id="4_pici3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jw0cd"]
+radius = 0.32
+height = 1.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3ahs"]
+size = Vector3(6, 2.2, 6)
+
+[node name="Satpam" type="CharacterBody3D" unique_id=1577106542]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=303494813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+shape = SubResource("CapsuleShape3D_jw0cd")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1951621901]
+
+[node name="Visual" type="Node3D" parent="." unique_id=99296966]
+
+[node name="satpam_body2" parent="Visual" unique_id=1275556371 instance=ExtResource("1_x3ahs")]
+
+[node name="topi_satpam2" parent="Visual" unique_id=1369571537 instance=ExtResource("2_787if")]
+transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0, 1.6148844, 0)
+
+[node name="senter_satpam2" parent="Visual" unique_id=64482052 instance=ExtResource("3_1wow6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29887992, 1.0521917, -0.52721155)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Visual/senter_satpam2" unique_id=1012965735]
+light_color = Color(0.8313869, 0.6369992, 0, 1)
+light_energy = 5.0
+shadow_enabled = true
+spot_range = 6.0
+spot_angle = 28.0
+
+[node name="FlashlightArea" type="Area3D" parent="Visual/senter_satpam2" unique_id=577614128 node_paths=PackedStringArray("TopiNode", "SpotLight")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_pici3")
+TopiNode = NodePath("../../topi_satpam2")
+SpotLight = NodePath("../SpotLight3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/senter_satpam2/FlashlightArea" unique_id=1442948712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+shape = SubResource("BoxShape3D_x3ahs")

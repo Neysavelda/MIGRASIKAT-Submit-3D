@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://boffu4i8od4px"]
 
+[ext_resource type="PackedScene" uid="uid://ncwtiqpc2p3o" path="res://scenes/satpam/Satpam.tscn" id="1_kcw80"]
 [ext_resource type="PackedScene" uid="uid://dhubfro4fwxnk" path="res://scenes/player/Player.tscn" id="1_wa6mm"]
 [ext_resource type="Script" uid="uid://dagljr8lw40yk" path="res://scripts/CameraFollow.cs" id="2_up277"]
 
@@ -7,6 +8,23 @@
 albedo_color = Color(0.18072218, 0.18072191, 0.18072203, 1)
 
 [node name="TestScene" type="Node3D" unique_id=1528401547]
+
+[node name="SatpamBiru" parent="." unique_id=1577106542 instance=ExtResource("1_kcw80")]
+transform = Transform3D(0.99610347, 0, 0.08819432, 0, 1, 0, -0.08819432, 0, 0.99610347, 0.0604105, 0, -0.27466154)
+
+[node name="SatpamKuning" parent="." unique_id=1381664739 instance=ExtResource("1_kcw80")]
+transform = Transform3D(0.99610347, 0, 0.08819432, 0, 1, 0, -0.08819432, 0, 0.99610347, -2.0562363, 0, -0.27466154)
+
+[node name="FlashlightArea" parent="SatpamKuning/Visual/senter_satpam2" parent_id_path=PackedInt32Array(1381664739, 64482052) index="2" unique_id=577614128]
+Tipe = 1
+WarnaKuning = Color(0.9490196, 0.78039217, 0.14901961, 1)
+
+[node name="SatpamMerah" parent="." unique_id=1190288889 instance=ExtResource("1_kcw80")]
+transform = Transform3D(0.99610347, 0, 0.08819432, 0, 1, 0, -0.08819432, 0, 0.99610347, 2.547036, 0, -0.27466154)
+
+[node name="FlashlightArea" parent="SatpamMerah/Visual/senter_satpam2" parent_id_path=PackedInt32Array(1190288889, 64482052) index="2" unique_id=577614128]
+Tipe = 2
+WarnaMerah = Color(0.8784314, 0.2, 0.2, 1)
 
 [node name="Player" parent="." unique_id=978091681 instance=ExtResource("1_wa6mm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
@@ -33,3 +51,6 @@ current = true
 script = ExtResource("2_up277")
 Target = NodePath("../Player")
 Offset = Vector3(0, 10, 4.2)
+
+[editable path="SatpamKuning"]
+[editable path="SatpamMerah"]
