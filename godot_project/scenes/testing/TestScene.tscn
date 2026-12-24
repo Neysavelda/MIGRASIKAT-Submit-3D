@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://boffu4i8od4px"]
+
+[ext_resource type="PackedScene" uid="uid://dhubfro4fwxnk" path="res://scenes/player/Player.tscn" id="1_wa6mm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jw0cd"]
+albedo_color = Color(0.18072218, 0.18072191, 0.18072203, 1)
+
+[node name="TestScene" type="Node3D" unique_id=1528401547]
+
+[node name="Player" parent="." unique_id=978091681 instance=ExtResource("1_wa6mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+up_direction = Vector3(0, 0, 1)
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1312482961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(20, 0.5, 20)
+material = SubResource("StandardMaterial3D_jw0cd")
+
+[node name="TestWall" type="CSGBox3D" parent="." unique_id=1518153459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -4)
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=964826966]
+transform = Transform3D(0.81915206, -0.4055798, 0.4055798, 0, 0.70710677, 0.70710677, -0.57357645, -0.579228, 0.579228, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1420796787]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 8, 9)
+current = true
