@@ -80,7 +80,7 @@ text = "SKIP"
 
 [node name="AlarmAudio" type="AudioStreamPlayer" parent="." unique_id=228580904]
 stream = ExtResource("6_v1ora")
-volume_db = -1.0
+volume_db = -8.0
 
 [node name="BgmAudio" type="AudioStreamPlayer" parent="." unique_id=910187827]
 stream = ExtResource("7_as8q8")
