@@ -5,10 +5,10 @@ public partial class IntroCutscene : Control
 {
 	[Export] public Array<Texture2D> Slides = new();
 	[Export] public Array<string> Subtitles = new();
-	[Export] public float DurasiPerSlide = 3.2f;
+	[Export] public float DurasiPerSlide = 4.0f;
 	[Export] public float DurasiFade = 0.5f;
-	[Export] public float DurasiAlarm = 3.0f; // 0 = ikut panjang asli / berhenti di StopAlarmDiSlide
-	[Export] public int StopAlarmDiSlide = 1; // 1 = panel 2, 2 = panel 3
+	[Export] public float DurasiAlarm = 3.0f;
+	[Export] public int StopAlarmDiSlide = 1;
 	[Export(PropertyHint.File, "*.tscn")] public string NextScenePath = "";
 
 	private TextureRect _slideImage;
@@ -30,6 +30,8 @@ public partial class IntroCutscene : Control
 		_alarmAudio = GetNodeOrNull<AudioStreamPlayer>("AlarmAudio");
 		_bgmAudio = GetNodeOrNull<AudioStreamPlayer>("BgmAudio");
 
+		TerapkanGayaSkip(_skipButton);
+
 		if (_alarmAudio != null)
 			_volumeAwalAlarm = _alarmAudio.VolumeDb;
 
@@ -45,6 +47,60 @@ public partial class IntroCutscene : Control
 			_bgmAudio.Play();
 
 		JalankanCutscene();
+	}
+
+	private void TerapkanGayaSkip(Button btn)
+	{
+		if (btn == null) return;
+
+		Color emas = Color.FromHtml("#ffd05c");
+		Color putih = Color.FromHtml("#eef1f7");
+		Color bgNormal = new Color(0.02f, 0.04f, 0.09f, 0.52f);
+		Color bgHover = new Color(0.05f, 0.09f, 0.17f, 0.85f);
+
+		Font font = ResourceLoader.Exists("res://assets/fonts/mono.ttf")
+			? ResourceLoader.Load<Font>("res://assets/fonts/mono.ttf")
+			: (ResourceLoader.Exists("res://assets/fonts/ui.ttf")
+				? ResourceLoader.Load<Font>("res://assets/fonts/ui.ttf")
+				: null);
+
+		StyleBoxFlat BuatBox(Color bg, Color warnaGaris, int tebalKanan)
+		{
+			var box = new StyleBoxFlat
+			{
+				BgColor = bg,
+				BorderColor = warnaGaris,
+				BorderWidthLeft = 0,
+				BorderWidthTop = 0,
+				BorderWidthRight = tebalKanan,
+				BorderWidthBottom = 0,
+				ContentMarginLeft = 18,
+				ContentMarginRight = 14,
+				ContentMarginTop = 8,
+				ContentMarginBottom = 8
+			};
+			box.SetCornerRadiusAll(0);
+			return box;
+		}
+
+		btn.Text = "SKIP";
+		btn.Alignment = HorizontalAlignment.Right;
+		btn.CustomMinimumSize = new Vector2(116, 36);
+		btn.MouseDefaultCursorShape = CursorShape.PointingHand;
+
+		btn.AddThemeStyleboxOverride("normal", BuatBox(bgNormal, new Color(1, 1, 1, 0.35f), 2));
+		btn.AddThemeStyleboxOverride("hover", BuatBox(bgHover, emas, 3));
+		btn.AddThemeStyleboxOverride("pressed", BuatBox(bgHover, emas, 3));
+		btn.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+
+		btn.AddThemeColorOverride("font_color", putih);
+		btn.AddThemeColorOverride("font_hover_color", emas);
+		btn.AddThemeColorOverride("font_pressed_color", emas);
+		btn.AddThemeFontSizeOverride("font_size", 15);
+		if (font != null) btn.AddThemeFontOverride("font", font);
+
+		btn.MouseEntered += () => { if (!btn.Disabled) btn.Text = "SKIP  ▸"; };
+		btn.MouseExited += () => { if (!btn.Disabled) btn.Text = "SKIP"; };
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -141,7 +197,10 @@ public partial class IntroCutscene : Control
 		_sudahSelesai = true;
 
 		if (_skipButton != null)
+		{
 			_skipButton.Disabled = true;
+			_skipButton.Visible = false;
+		}
 
 		HentikanAlarm();
 
