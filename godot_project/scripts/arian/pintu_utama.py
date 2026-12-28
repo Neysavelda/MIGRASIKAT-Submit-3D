@@ -2,10 +2,10 @@ import math
 import os
 import bmesh
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Euler, Matrix
 
-ASSET_NAME = "pagar_halaman"
-COLLECTION_NAME = "A04_PagarHalaman"
+ASSET_NAME = "pintu_utama"
+COLLECTION_NAME = "A02_PintuUtama"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 OUT_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "assets", "models"))
 
@@ -72,50 +72,8 @@ def apply_style(verts, mat_idx):
         f.smooth = False
 
 
-def add_face(bm, verts, mat_idx):
-    f = bm.faces.new(verts)
-    f.material_index = mat_idx
-    f.smooth = False
-
-
 def add_box(bm, mat_idx, center, size, rot_deg=(0.0, 0.0, 0.0), base_mat=None):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=make_matrix(center, rot_deg, size, base_mat))
-    apply_style(res["verts"], mat_idx)
-
-
-def add_taper_box(bm, mat_idx, center, w_bot, d_bot, w_top, d_top, height, rot_deg=(0.0, 0.0, 0.0)):
-    mat = make_matrix(center, rot_deg)
-    hz = height * 0.5
-    vb = [bm.verts.new(mat @ Vector(p)) for p in (
-        (-w_bot * 0.5, -d_bot * 0.5, -hz),
-        (w_bot * 0.5, -d_bot * 0.5, -hz),
-        (w_bot * 0.5, d_bot * 0.5, -hz),
-        (-w_bot * 0.5, d_bot * 0.5, -hz),
-    )]
-    vt = [bm.verts.new(mat @ Vector(p)) for p in (
-        (-w_top * 0.5, -d_top * 0.5, hz),
-        (w_top * 0.5, -d_top * 0.5, hz),
-        (w_top * 0.5, d_top * 0.5, hz),
-        (-w_top * 0.5, d_top * 0.5, hz),
-    )]
-    add_face(bm, (vb[3], vb[2], vb[1], vb[0]), mat_idx)
-    add_face(bm, (vt[0], vt[1], vt[2], vt[3]), mat_idx)
-    for i in range(4):
-        j = (i + 1) % 4
-        add_face(bm, (vb[i], vb[j], vt[j], vt[i]), mat_idx)
-
-
-def add_cyl(bm, mat_idx, center, r_bot, r_top, depth, segments=8, rot_deg=(0.0, 0.0, 0.0)):
-    res = bmesh.ops.create_cone(
-        bm,
-        cap_ends=True,
-        cap_tris=False,
-        segments=segments,
-        radius1=r_bot,
-        radius2=r_top,
-        depth=depth,
-        matrix=make_matrix(center, rot_deg),
-    )
     apply_style(res["verts"], mat_idx)
 
 
@@ -133,7 +91,7 @@ def finalize_mesh(name, bm, mats, location=(0.0, 0.0, 0.0)):
     return obj
 
 
-def export_glb(objects):
+def export_glb(objects, asset_name):
     col = bpy.data.collections.new(COLLECTION_NAME)
     bpy.context.scene.collection.children.link(col)
     for obj in objects:
@@ -147,7 +105,7 @@ def export_glb(objects):
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects, selected_editable_objects=objects):
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     os.makedirs(OUT_DIR, exist_ok=True)
-    out_path = os.path.join(OUT_DIR, f"{ASSET_NAME}.glb")
+    out_path = os.path.join(OUT_DIR, f"{asset_name}.glb")
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects):
         bpy.ops.export_scene.gltf(
             filepath=out_path,
@@ -163,41 +121,43 @@ def export_glb(objects):
 
 
 def main():
+    """Pintu utama: modul 4,00 m x 2,00 m, bukaan bersih 2,40 m x 1,87 m."""
     clear_scene()
     mats = [
-        make_mat("Mat_DindingLuar", "#3E4A5C", roughness=0.84),
-        make_mat("Mat_NatUbin", "#242B35", roughness=0.85),
+        make_mat("Mat_KusenUtama", "#2B313B", roughness=0.65, metallic=0.15),
         make_mat("Mat_BibirDinding", "#1F2630", roughness=0.85),
-        make_mat("Mat_PagarBesi", "#2B323D", roughness=0.45, metallic=0.70),
+        make_mat("Mat_DindingLuar", "#3E4A5C", roughness=0.84),
+        make_mat("Mat_Gagang", "#CFD7E3", roughness=0.35, metallic=0.65),
+        make_mat("Mat_KacaUtama", "#6FA8C4", roughness=0.15),
     ]
+    kaca = mats[4]
+    bsdf_kaca = next((n for n in kaca.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf_kaca is not None:
+        bsdf_kaca.inputs["Alpha"].default_value = 0.35
+    if hasattr(kaca, "blend_method"):
+        kaca.blend_method = "BLEND"
 
-    bm = bmesh.new()
-    add_box(bm, 1, (0.0, 0.0, 0.05), (4.00, 0.36, 0.10))
-    add_box(bm, 0, (0.0, 0.0, 0.28), (3.30, 0.22, 0.36))
-    add_box(bm, 2, (0.0, 0.0, 0.49), (3.30, 0.28, 0.06))
+    kusen = bmesh.new()
+    for sisi in (-1.0, 1.0):
+        add_box(kusen, 0, (sisi * 1.25, 0.0, 0.935), (0.10, 0.32, 1.87))   # tiang kusen
+        add_box(kusen, 2, (sisi * 1.65, 0.0, 1.02), (0.70, 0.28, 1.80))    # badan dinding samping
+        add_box(kusen, 1, (sisi * 1.65, 0.0, 0.06), (0.70, 0.32, 0.12))    # lis bawah
+    add_box(kusen, 0, (0.0, 0.0, 1.895), (2.60, 0.32, 0.05))               # kusen atas (1.87 - 1.92)
+    add_box(kusen, 1, (0.0, 0.0, 1.96), (4.00, 0.32, 0.08))                # bibir atas dinding (1.92 - 2.00)
+    objek = [finalize_mesh("KusenUtama", kusen, mats, location=(0.0, 0.0, 0.0))]
 
-    for px in (-1.80, 1.80):
-        add_box(bm, 0, (px, 0.0, 0.96), (0.30, 0.30, 1.72))
-        add_box(bm, 1, (px, 0.0, 1.78), (0.35, 0.35, 0.06))
-        add_box(bm, 2, (px, 0.0, 1.86), (0.40, 0.40, 0.08))
-        add_taper_box(bm, 2, (px, 0.0, 1.94), 0.36, 0.36, 0.18, 0.18, 0.08)
+    for nama, arah in (("DaunPintuKiri", 1.0), ("DaunPintuKanan", -1.0)):
+        d = bmesh.new()
+        add_box(d, 4, (arah * 0.595, 0.0, 0.94), (1.01, 0.02, 1.60))       # kaca
+        for x in (0.045, 1.145):
+            add_box(d, 0, (arah * x, 0.0, 0.94), (0.09, 0.07, 1.84))       # rangka tegak (0.02 - 1.86)
+        for z in (0.08, 1.80):
+            add_box(d, 0, (arah * 0.595, 0.0, z), (1.01, 0.07, 0.12))      # rangka datar
+        for y in (-0.07, 0.07):
+            add_box(d, 3, (arah * 1.02, y, 0.94), (0.05, 0.05, 0.46))      # gagang
+        objek.append(finalize_mesh(nama, d, mats, location=(-arah * 1.2, 0.0, 0.0)))
 
-    add_box(bm, 3, (0.0, 0.0, 0.68), (3.30, 0.06, 0.055))
-    add_box(bm, 3, (0.0, 0.0, 1.40), (3.30, 0.06, 0.050))
-    add_box(bm, 3, (0.0, 0.0, 1.54), (3.30, 0.065, 0.055))
-
-    for i in range(11):
-        x = -1.45 + i * 0.29
-        add_cyl(bm, 3, (x, 0.0, 1.10), 0.022, 0.022, 1.16, segments=8)
-        add_box(bm, 3, (x, 0.0, 1.67), (0.062, 0.062, 0.035))
-        add_cyl(bm, 3, (x, 0.0, 1.75), 0.032, 0.004, 0.14, segments=4)
-
-    for i in range(10):
-        x = -1.305 + i * 0.29
-        add_box(bm, 3, (x, 0.0, 1.47), (0.065, 0.04, 0.065), rot_deg=(0.0, 45.0, 0.0))
-
-    obj = finalize_mesh("PagarHalaman", bm, mats)
-    export_glb([obj])
+    export_glb(objek, ASSET_NAME)
 
 
 if __name__ == "__main__":

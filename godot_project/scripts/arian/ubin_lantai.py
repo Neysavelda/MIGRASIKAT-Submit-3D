@@ -4,8 +4,8 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix
 
-VARIANT = "koridor"
-ASSET_NAME = "ubin_lantai" if VARIANT == "koridor" else f"ubin_{VARIANT}"
+# Sekali Run, ketiga lantai diekspor.
+VARIANTS = ("koridor", "aula", "halaman")
 COLLECTION_NAME = "A05_UbinLantai"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 OUT_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "assets", "models"))
@@ -92,7 +92,7 @@ def finalize_mesh(name, bm, mats, location=(0.0, 0.0, 0.0)):
     return obj
 
 
-def export_glb(objects):
+def export_glb(objects, asset_name):
     col = bpy.data.collections.new(COLLECTION_NAME)
     bpy.context.scene.collection.children.link(col)
     for obj in objects:
@@ -106,7 +106,7 @@ def export_glb(objects):
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects, selected_editable_objects=objects):
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     os.makedirs(OUT_DIR, exist_ok=True)
-    out_path = os.path.join(OUT_DIR, f"{ASSET_NAME}.glb")
+    out_path = os.path.join(OUT_DIR, f"{asset_name}.glb")
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects):
         bpy.ops.export_scene.gltf(
             filepath=out_path,
@@ -121,36 +121,38 @@ def export_glb(objects):
     print(f"[OK] {out_path}")
 
 
-def main():
+def buat_ubin(varian):
+    nama = "ubin_lantai" if varian == "koridor" else f"ubin_{varian}"
     clear_scene()
-    presets = {
-        "koridor": (
-            make_mat("Mat_NatUbin", "#242B35", roughness=0.85),
-            make_mat("Mat_LantaiKoridor", "#2E3642", roughness=0.78),
-            make_mat("Mat_LantaiAula", "#343E4C", roughness=0.72),
-        ),
-        "aula": (
-            make_mat("Mat_NatUbin", "#242B35", roughness=0.85),
-            make_mat("Mat_LantaiAula", "#343E4C", roughness=0.72),
-            make_mat("Mat_LantaiKoridor", "#2E3642", roughness=0.78),
-        ),
-        "halaman": (
-            make_mat("Mat_BibirDinding", "#1F2630", roughness=0.85),
-            make_mat("Mat_AspalHalaman", "#252B33", roughness=0.90),
-            make_mat("Mat_NatUbin", "#242B35", roughness=0.85),
-        ),
-    }
-    mats = list(presets[VARIANT])
-
     bm = bmesh.new()
-    add_box(bm, 0, (0.0, 0.0, -0.05), (2.00, 2.00, 0.06))
-    coords = ((-0.50, -0.50, 1), (0.50, -0.50, 2), (-0.50, 0.50, 2), (0.50, 0.50, 1))
-    for cx, cy, mat_idx in coords:
-        add_box(bm, mat_idx, (cx, cy, -0.013), (0.955, 0.955, 0.014))
-        add_box(bm, mat_idx, (cx, cy, -0.003), (0.925, 0.925, 0.006))
 
-    obj = finalize_mesh("UbinLantai", bm, mats)
-    export_glb([obj])
+    if varian == "koridor":      # abu-biru terang, 4 keramik 1 m
+        mats = [make_mat("Mat_NatKoridor", "#242B35"),
+                make_mat("Mat_KoridorA", "#566376", roughness=0.78),
+                make_mat("Mat_KoridorB", "#3E4A5C", roughness=0.78)]
+        for cx, cy, m in ((-0.5, -0.5, 1), (0.5, -0.5, 2), (-0.5, 0.5, 2), (0.5, 0.5, 1)):
+            add_box(bm, m, (cx, cy, -0.01), (0.95, 0.95, 0.02))
+    elif varian == "aula":       # cokelat hangat, papan kayu memanjang
+        mats = [make_mat("Mat_NatKayu", "#2A2E35"),
+                make_mat("Mat_KayuA", "#524136", roughness=0.72),
+                make_mat("Mat_KayuB", "#6B4E37", roughness=0.72)]
+        for i, cx in enumerate((-0.75, -0.25, 0.25, 0.75)):
+            add_box(bm, 1 + i % 2, (cx, 0.0, -0.01), (0.48, 1.98, 0.02))
+    else:                        # halaman: paving bata gelap
+        mats = [make_mat("Mat_NatHalaman", "#1A212C"),
+                make_mat("Mat_AspalHalaman", "#252B33", roughness=0.90)]
+        for baris, cy in enumerate((-0.75, -0.25, 0.25, 0.75)):
+            potongan = ((-0.5, 1.0), (0.5, 1.0)) if baris % 2 == 0 else ((-0.75, 0.5), (0.0, 1.0), (0.75, 0.5))
+            for cx, lebar in potongan:
+                add_box(bm, 1, (cx, cy, -0.01), (lebar - 0.05, 0.45, 0.02))
+
+    add_box(bm, 0, (0.0, 0.0, -0.05), (2.0, 2.0, 0.06))   # dasar / nat
+    export_glb([finalize_mesh("UbinLantai", bm, mats)], nama)
+
+
+def main():
+    for varian in VARIANTS:
+        buat_ubin(varian)
 
 
 if __name__ == "__main__":

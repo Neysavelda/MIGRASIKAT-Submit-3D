@@ -4,8 +4,8 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix
 
-VARIANT = "dalam"
-ASSET_NAME = "dinding_kampus" if VARIANT == "dalam" else f"dinding_{VARIANT}"
+VARIANTS = ("dalam", "luar")
+PANJANG_LIST = (4.0, 2.0)
 COLLECTION_NAME = "A01_DindingKampus"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 OUT_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "assets", "models"))
@@ -35,7 +35,7 @@ def clear_scene():
     bpy.context.view_layer.update()
 
 
-def make_mat(name, hex_color, roughness=0.85, metallic=0.0):
+def make_mat(name, hex_color, roughness=0.85, metallic=0.0, emission_hex=None, emission_strength=0.0, specular=None):
     mat = bpy.data.materials.new(name=name)
     if hasattr(mat, "use_nodes") and not mat.use_nodes:
         mat.use_nodes = True
@@ -48,21 +48,34 @@ def make_mat(name, hex_color, roughness=0.85, metallic=0.0):
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+        bsdf.inputs["Specular IOR Level"].default_value = specular if specular is not None else (0.25 if metallic == 0.0 and roughness >= 0.7 else 0.5)
+    if emission_hex and emission_strength > 0.0:
+        em = hex_to_rgba(emission_hex)
+        if "Emission Color" in bsdf.inputs:
+            bsdf.inputs["Emission Color"].default_value = em
+        elif "Emission" in bsdf.inputs:
+            bsdf.inputs["Emission"].default_value = em
+        if "Emission Strength" in bsdf.inputs:
+            bsdf.inputs["Emission Strength"].default_value = emission_strength
     return mat
 
 
-def make_matrix(center, rot_deg=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
+def make_matrix(center, rot_deg=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0), base_mat=None):
     rot = Euler(tuple(math.radians(a) for a in rot_deg), "XYZ").to_matrix().to_4x4()
     scl = Matrix.Diagonal((scale[0], scale[1], scale[2], 1.0))
-    return Matrix.Translation(center) @ rot @ scl
+    mat = Matrix.Translation(center) @ rot @ scl
+    return base_mat @ mat if base_mat is not None else mat
 
 
-def add_box(bm, mat_idx, center, size, rot_deg=(0.0, 0.0, 0.0)):
-    res = bmesh.ops.create_cube(bm, size=1.0, matrix=make_matrix(center, rot_deg, size))
-    for f in {face for v in res["verts"] for face in v.link_faces}:
+def apply_style(verts, mat_idx):
+    for f in {face for v in verts for face in v.link_faces}:
         f.material_index = mat_idx
         f.smooth = False
+
+
+def add_box(bm, mat_idx, center, size, rot_deg=(0.0, 0.0, 0.0), base_mat=None):
+    res = bmesh.ops.create_cube(bm, size=1.0, matrix=make_matrix(center, rot_deg, size, base_mat))
+    apply_style(res["verts"], mat_idx)
 
 
 def finalize_mesh(name, bm, mats, location=(0.0, 0.0, 0.0)):
@@ -79,7 +92,7 @@ def finalize_mesh(name, bm, mats, location=(0.0, 0.0, 0.0)):
     return obj
 
 
-def export_glb(objects):
+def export_glb(objects, asset_name):
     col = bpy.data.collections.new(COLLECTION_NAME)
     bpy.context.scene.collection.children.link(col)
     for obj in objects:
@@ -93,7 +106,7 @@ def export_glb(objects):
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects, selected_editable_objects=objects):
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     os.makedirs(OUT_DIR, exist_ok=True)
-    out_path = os.path.join(OUT_DIR, f"{ASSET_NAME}.glb")
+    out_path = os.path.join(OUT_DIR, f"{asset_name}.glb")
     with bpy.context.temp_override(active_object=objects[0], selected_objects=objects):
         bpy.ops.export_scene.gltf(
             filepath=out_path,
@@ -108,26 +121,40 @@ def export_glb(objects):
     print(f"[OK] {out_path}")
 
 
-def main():
+def buat_dinding(VARIANT, panjang):
+    nama = "dinding_kampus" if VARIANT == "dalam" else f"dinding_{VARIANT}"
+    if panjang != 4.0:
+        nama += f"_{panjang:g}m"
+
     clear_scene()
     if VARIANT == "luar":
-        wall_mat = make_mat("Mat_DindingLuar", "#3E4A5C", roughness=0.84)
+        mats = [
+            make_mat("Mat_DindingLuar", "#3E4A5C", roughness=0.84),
+            make_mat("Mat_LisBawah", "#1F2630", roughness=0.85),
+            make_mat("Mat_BibirDinding", "#1F2630", roughness=0.85),
+            make_mat("Mat_BibirCap", "#1F2630", roughness=0.85),
+        ]
     else:
-        wall_mat = make_mat("Mat_DindingDalam", "#566376", roughness=0.82)
-
-    mats = [
-        wall_mat,
-        make_mat("Mat_NatUbin", "#242B35", roughness=0.85),
-        make_mat("Mat_BibirDinding", "#1F2630", roughness=0.85),
-    ]
+        mats = [
+            make_mat("Mat_DindingDalam", "#566376", roughness=0.82),
+            make_mat("Mat_DindingLuar", "#3E4A5C", roughness=0.84),
+            make_mat("Mat_LisBawah", "#1F2630", roughness=0.85),
+            make_mat("Mat_BibirDinding", "#1F2630", roughness=0.85),
+        ]
 
     bm = bmesh.new()
-    add_box(bm, 1, (0.0, 0.0, 0.07), (4.00, 0.28, 0.14))
-    add_box(bm, 0, (0.0, 0.0, 1.40), (4.00, 0.24, 2.52))
-    add_box(bm, 2, (0.0, 0.0, 2.73), (4.00, 0.28, 0.14))
+    add_box(bm, 2, (0.0, 0.0, 0.06), (panjang, 0.32, 0.12))   # 0.00 - 0.12
+    add_box(bm, 0, (0.0, 0.0, 1.02), (panjang, 0.28, 1.80))   # 0.12 - 1.92
+    add_box(bm, 3, (0.0, 0.0, 1.96), (panjang, 0.32, 0.08))   # 1.92 - 2.00
 
     obj = finalize_mesh("DindingKampus", bm, mats)
-    export_glb([obj])
+    export_glb([obj], nama)
+
+
+def main():
+    for varian in VARIANTS:
+        for panjang in PANJANG_LIST:
+            buat_dinding(varian, panjang)
 
 
 if __name__ == "__main__":
