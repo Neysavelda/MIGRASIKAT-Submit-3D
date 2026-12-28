@@ -37,6 +37,92 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 
 [node name="PintuDosen3" parent="Pintu" unique_id=760472275 instance=ExtResource("3_f63h6")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 0, 23)
 
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1239086582]
+
+[node name="Spawn_Level1" type="Marker3D" parent="SpawnPoints" unique_id=1779539072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 34.4)
+
+[node name="Spawn_Level2" type="Marker3D" parent="SpawnPoints" unique_id=1305786799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="Spawn_Level3" type="Marker3D" parent="SpawnPoints" unique_id=101690975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="ResetPoints" type="Node3D" parent="." unique_id=1877230614]
+
+[node name="Reset_Level1" type="Marker3D" parent="ResetPoints" unique_id=483799455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 34.4)
+
+[node name="Reset_Level2" type="Marker3D" parent="ResetPoints" unique_id=71980545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="Reset_Level3" type="Marker3D" parent="ResetPoints" unique_id=1613112742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="PatrolWaypoints" type="Node3D" parent="." unique_id=233177215]
+
+[node name="SatpamA_L1" type="Node3D" parent="PatrolWaypoints" unique_id=1717712171]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamA_L1" unique_id=1013828380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 33)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamA_L1" unique_id=62415128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 33)
+
+[node name="SatpamA_L2L3" type="Node3D" parent="PatrolWaypoints" unique_id=1167247527]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamA_L2L3" unique_id=375595454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 15)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamA_L2L3" unique_id=842001035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 15)
+
+[node name="SatpamB1" type="Node3D" parent="PatrolWaypoints" unique_id=985714397]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamB1" unique_id=961001518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 3)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamB1" unique_id=2077332586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 27)
+
+[node name="SatpamB2" type="Node3D" parent="PatrolWaypoints" unique_id=1556561331]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamB2" unique_id=1064279510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 13)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamB2" unique_id=6395315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 27)
+
+[node name="SatpamC1" type="Node3D" parent="PatrolWaypoints" unique_id=2001520652]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=1895449765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 3)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=1563918032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
+
+[node name="WP_03" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=2085591098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 10.5)
+
+[node name="WP_04" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=194153803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
+
+[node name="SatpamC2" type="Node3D" parent="PatrolWaypoints" unique_id=575679945]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=66433609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 10.5)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=1357021787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 10.5)
+
+[node name="SatpamC3" type="Node3D" parent="PatrolWaypoints" unique_id=1639254105]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC3" unique_id=1945429204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, 27)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC3" unique_id=238562994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 27)
+
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]
 [editable path="Pintu/PintuDosen1"]
