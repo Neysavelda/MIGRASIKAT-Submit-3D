@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b7d3026uthqey"]
+
+[ext_resource type="PackedScene" uid="uid://rrmwqt4u2qli" path="res://assets/models/pintu_utama.glb" id="2_b8i2j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bt0yo"]
+size = Vector3(0.8, 2.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e4e5p"]
+size = Vector3(0.8, 2.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2a45f"]
+size = Vector3(2.4, 2.2, 0.15)
+
+[node name="PintuUtama" type="Node3D" unique_id=1211657811]
+
+[node name="Model" parent="." unique_id=873755674 instance=ExtResource("2_b8i2j")]
+
+[node name="Kusen" type="StaticBody3D" parent="." unique_id=60967395]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Kusen" unique_id=324570224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.4, 0)
+shape = SubResource("BoxShape3D_bt0yo")
+
+[node name="Shape2" type="CollisionShape3D" parent="Kusen" unique_id=726285372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.4, 0)
+shape = SubResource("BoxShape3D_e4e5p")
+
+[node name="PenghalangDaun" type="StaticBody3D" parent="." unique_id=1876719149]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="PenghalangDaun" unique_id=863729710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_2a45f")

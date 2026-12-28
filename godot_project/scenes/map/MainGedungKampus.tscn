@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://b3tyt45j1u1x3"]
+
+[ext_resource type="MeshLibrary" uid="uid://c334xdw7jwhcj" path="res://resource/peta_meshlib.res" id="1_8uvpe"]
+[ext_resource type="PackedScene" uid="uid://b7d3026uthqey" path="res://scenes/map/PintuUtama.tscn" id="2_3pmfa"]
+[ext_resource type="PackedScene" uid="uid://d24ml7hdnyw5b" path="res://scenes/map/PintuRuangan.tscn" id="3_f63h6"]
+
+[node name="MainGedungKampus" type="Node3D" unique_id=1810101446]
+
+[node name="Peta" type="GridMap" parent="." unique_id=826429718]
+mesh_library = ExtResource("1_8uvpe")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(9, 1, 0, 9, 3, 0, 9, 5, 0, 9, 7, 0, 9, 9, 0, 9, 11, 0, 9, 13, 0, 9, 15, 0, 9, 17, 0, 9, 19, 0, 9, 21, 0, 9, 23, 0, 9, 25, 0, 9, 27, 0, 9, 29, 0, 11, 1, 0, 11, 3, 0, 11, 5, 0, 11, 7, 0, 11, 9, 0, 11, 11, 0, 11, 13, 0, 11, 15, 0, 11, 17, 0, 11, 19, 0, 11, 21, 0, 11, 23, 0, 11, 25, 0, 11, 27, 0, 11, 29, 0, 13, 1, 0, 13, 3, 0, 13, 5, 0, 13, 7, 0, 13, 9, 0, 13, 11, 0, 13, 13, 0, 13, 15, 0, 13, 17, 0, 13, 19, 0, 13, 21, 0, 13, 23, 0, 13, 25, 0, 13, 27, 0, 13, 29, 0, 15, 1, 0, 15, 3, 0, 15, 5, 0, 15, 7, 1, 15, 9, 1, 15, 11, 1, 15, 13, 1, 15, 15, 1, 15, 17, 1, 15, 19, 1, 15, 21, 1, 15, 23, 1, 15, 25, 0, 15, 27, 0, 15, 29, 0, 17, 1, 0, 17, 3, 0, 17, 5, 0, 17, 7, 1, 17, 9, 1, 17, 11, 1, 17, 13, 1, 17, 15, 1, 17, 17, 1, 17, 19, 1, 17, 21, 1, 17, 23, 1, 17, 25, 0, 17, 27, 0, 17, 29, 0, 19, 1, 0, 19, 3, 0, 19, 5, 0, 19, 7, 1, 19, 9, 1, 19, 11, 1, 19, 13, 1, 19, 15, 1, 19, 17, 1, 19, 19, 1, 19, 21, 1, 19, 23, 1, 19, 25, 0, 19, 27, 0, 19, 29, 0, 21, 1, 0, 21, 3, 0, 21, 5, 0, 21, 7, 1, 21, 9, 1, 21, 11, 1, 21, 13, 1, 21, 15, 1, 21, 17, 1, 21, 19, 1, 21, 21, 1, 21, 23, 1, 21, 25, 0, 21, 27, 0, 21, 29, 0, 23, 1, 0, 23, 3, 0, 23, 5, 0, 23, 7, 1, 23, 9, 1, 23, 11, 1, 23, 13, 1, 23, 15, 1, 23, 17, 1, 23, 19, 1, 23, 21, 1, 23, 23, 1, 23, 25, 0, 23, 27, 0, 23, 29, 0, 25, 1, 0, 25, 3, 0, 25, 5, 0, 25, 7, 1, 25, 9, 1, 25, 11, 1, 25, 13, 1, 25, 15, 1, 25, 17, 1, 25, 19, 1, 25, 21, 1, 25, 23, 1, 25, 25, 0, 25, 27, 0, 25, 29, 0, 27, 1, 0, 27, 3, 0, 27, 5, 0, 27, 7, 1, 27, 9, 1, 27, 11, 1, 27, 13, 1, 27, 15, 1, 27, 17, 1, 27, 19, 1, 27, 21, 1, 27, 23, 1, 27, 25, 0, 27, 27, 0, 27, 29, 0, 29, 1, 0, 29, 3, 0, 29, 5, 0, 29, 7, 1, 29, 9, 1, 29, 11, 1, 29, 13, 1, 29, 15, 1, 29, 17, 1, 29, 19, 1, 29, 21, 1, 29, 23, 1, 29, 25, 0, 29, 27, 0, 29, 29, 0, 31, 1, 0, 31, 3, 0, 31, 5, 0, 31, 7, 0, 31, 9, 0, 31, 11, 0, 31, 13, 0, 31, 15, 0, 31, 17, 0, 31, 19, 0, 31, 21, 0, 31, 23, 0, 31, 25, 0, 31, 27, 0, 31, 29, 0, 33, 1, 0, 33, 3, 0, 33, 5, 0, 33, 7, 0, 33, 9, 0, 33, 11, 0, 33, 13, 0, 33, 15, 0, 33, 17, 0, 33, 19, 0, 33, 21, 0, 33, 23, 0, 33, 25, 0, 33, 27, 0, 33, 29, 0, 35, 1, 0, 35, 3, 0, 35, 5, 0, 35, 7, 0, 35, 9, 0, 35, 11, 0, 35, 13, 0, 35, 15, 0, 35, 17, 0, 35, 19, 0, 35, 21, 0, 35, 25, 0, 35, 27, 0, 35, 29, 0, 1, 1, 1, 1, 3, 1, 1, 5, 1, 1, 7, 1, 1, 9, 1, 1, 11, 1, 1, 13, 1, 1, 15, 1, 1, 17, 1, 1, 19, 1, 1, 21, 1, 1, 23, 1, 1, 25, 1, 1, 27, 1, 1, 29, 1, 3, 1, 1, 3, 3, 1, 3, 5, 1, 3, 7, 1, 3, 9, 1, 3, 11, 1, 3, 13, 1, 3, 15, 1, 3, 17, 1, 3, 19, 1, 3, 21, 1, 3, 23, 1, 3, 25, 1, 3, 27, 1, 3, 29, 1, 5, 1, 1, 5, 3, 1, 5, 5, 1, 5, 7, 1, 5, 9, 1, 5, 11, 1, 5, 13, 1, 5, 15, 1, 5, 17, 1, 5, 19, 1, 5, 21, 1, 5, 23, 1, 5, 25, 1, 5, 27, 1, 5, 29, 1, 7, 1, 1, 7, 3, 1, 7, 5, 1, 7, 7, 1, 7, 9, 1, 7, 11, 1, 7, 13, 1, 7, 15, 1, 7, 17, 1, 7, 19, 1, 7, 21, 1, 7, 23, 1, 7, 25, 1, 7, 27, 1, 7, 29, 1, 37, 1, 1, 37, 3, 1, 37, 5, 1, 37, 7, 1, 37, 9, 1, 39, 1, 1, 39, 3, 1, 39, 5, 1, 39, 7, 1, 39, 9, 1, 41, 1, 1, 41, 3, 1, 41, 5, 1, 41, 7, 1, 41, 9, 1, 43, 1, 1, 43, 3, 1, 43, 5, 1, 43, 7, 1, 43, 9, 1, 37, 21, 1, 37, 25, 1, 37, 27, 1, 37, 29, 1, 39, 21, 1, 39, 23, 1, 39, 25, 1, 39, 27, 1, 39, 29, 1, 41, 21, 1, 41, 23, 1, 41, 25, 1, 41, 27, 1, 41, 29, 1, 43, 21, 1, 43, 23, 1, 43, 25, 1, 43, 27, 1, 43, 29, 1, 1, 31, 2, 1, 33, 2, 1, 35, 2, 1, 37, 2, 3, 31, 2, 3, 33, 2, 3, 35, 2, 3, 37, 2, 5, 31, 2, 5, 33, 2, 5, 35, 2, 5, 37, 2, 7, 31, 2, 7, 33, 2, 7, 35, 2, 7, 37, 2, 9, 31, 2, 9, 33, 2, 9, 35, 2, 9, 37, 2, 11, 31, 2, 11, 33, 2, 11, 35, 2, 11, 37, 2, 13, 31, 2, 13, 33, 2, 13, 35, 2, 13, 37, 2, 15, 31, 2, 15, 33, 2, 15, 35, 2, 15, 37, 2, 17, 31, 2, 17, 33, 2, 17, 35, 2, 17, 37, 2, 19, 31, 2, 19, 33, 2, 19, 35, 2, 19, 37, 2, 21, 31, 2, 21, 33, 2, 21, 35, 2, 21, 37, 2, 23, 31, 2, 23, 33, 2, 23, 35, 2, 23, 37, 2, 25, 31, 2, 25, 33, 2, 25, 35, 2, 25, 37, 2, 27, 31, 2, 27, 33, 2, 27, 35, 2, 27, 37, 2, 29, 31, 2, 29, 33, 2, 29, 35, 2, 29, 37, 2, 31, 31, 2, 31, 33, 2, 31, 35, 2, 31, 37, 2, 33, 31, 2, 33, 33, 2, 33, 35, 2, 33, 37, 2, 35, 31, 2, 35, 33, 2, 35, 35, 2, 35, 37, 2, 37, 31, 2, 37, 33, 2, 37, 35, 2, 37, 37, 2, 39, 31, 2, 39, 33, 2, 39, 35, 2, 39, 37, 2, 41, 31, 2, 41, 33, 2, 41, 35, 2, 41, 37, 2, 43, 31, 2, 43, 33, 2, 43, 35, 2, 43, 37, 2, 1, 0, 4, 3, 0, 4, 5, 0, 4, 7, 0, 4, 9, 0, 4, 11, 0, 4, 13, 0, 4, 15, 0, 4, 17, 0, 4, 19, 0, 4, 21, 0, 4, 23, 0, 4, 25, 0, 4, 27, 0, 4, 29, 0, 4, 31, 0, 4, 33, 0, 4, 35, 0, 4, 37, 0, 4, 39, 0, 4, 41, 0, 4, 43, 0, 4, 1, 30, 4, 3, 30, 4, 5, 30, 4, 7, 30, 4, 9, 30, 4, 11, 30, 4, 13, 30, 4, 15, 30, 4, 17, 30, 4, 19, 30, 4, 25, 30, 4, 27, 30, 4, 29, 30, 4, 31, 30, 4, 33, 30, 4, 35, 30, 4, 37, 30, 4, 39, 30, 4, 41, 30, 4, 43, 30, 4, 37, 10, 4, 39, 10, 4, 41, 10, 4, 43, 10, 4, 37, 20, 4, 39, 20, 4, 41, 20, 4, 43, 20, 4, 1, 10, 3, 3, 10, 3, 5, 10, 3, 7, 10, 3, 1, 20, 3, 3, 20, 3, 5, 20, 3, 7, 20, 3, 15, 6, 3, 17, 6, 3, 19, 6, 3, 21, 6, 3, 23, 6, 3, 25, 6, 3, 27, 6, 3, 29, 6, 3, 15, 24, 3, 17, 24, 3, 19, 24, 3, 21, 24, 3, 23, 24, 3, 25, 24, 3, 27, 24, 3, 29, 24, 3, 0, 1, 1048580, 0, 3, 1048580, 0, 5, 1048580, 0, 7, 1048580, 0, 9, 1048580, 0, 11, 1048580, 0, 13, 1048580, 0, 15, 1048580, 0, 17, 1048580, 0, 19, 1048580, 0, 21, 1048580, 0, 23, 1048580, 0, 25, 1048580, 0, 27, 1048580, 0, 29, 1048580, 44, 1, 1048580, 44, 3, 1048580, 44, 5, 1048580, 44, 7, 1048580, 44, 9, 1048580, 44, 21, 1048580, 44, 23, 1048580, 44, 25, 1048580, 44, 27, 1048580, 44, 29, 1048580, 36, 11, 1048580, 36, 13, 1048580, 36, 15, 1048580, 36, 17, 1048580, 36, 19, 1048580, 8, 1, 1048579, 8, 5, 1048579, 8, 7, 1048579, 8, 9, 1048579, 8, 11, 1048579, 8, 15, 1048579, 8, 17, 1048579, 8, 19, 1048579, 8, 21, 1048579, 8, 25, 1048579, 8, 27, 1048579, 8, 29, 1048579, 36, 1, 1048579, 36, 5, 1048579, 36, 7, 1048579, 36, 9, 1048579, 36, 21, 1048579, 36, 25, 1048579, 36, 27, 1048579, 36, 29, 1048579, 14, 7, 1048579, 14, 9, 1048579, 14, 11, 1048579, 14, 13, 1048579, 14, 17, 1048579, 14, 19, 1048579, 14, 21, 1048579, 14, 23, 1048579, 30, 7, 1048579, 30, 9, 1048579, 30, 11, 1048579, 30, 13, 1048579, 30, 17, 1048579, 30, 19, 1048579, 30, 21, 1048579, 30, 23, 1048579, 2, 38, 5, 6, 38, 5, 10, 38, 5, 14, 38, 5, 18, 38, 5, 22, 38, 5, 26, 38, 5, 30, 38, 5, 34, 38, 5, 38, 38, 5, 42, 38, 5, 0, 32, 1048581, 44, 32, 1048581, 0, 36, 1048581, 44, 36, 1048581, 10, 34, 6, 35, 23, 0, 37, 23, 1)
+}
+
+[node name="Pintu" type="Node3D" parent="." unique_id=175077859]
+
+[node name="PintuUtama" parent="Pintu" unique_id=1211657811 instance=ExtResource("2_3pmfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 30)
+
+[node name="PintuRuangan1" parent="Pintu" unique_id=1135410403 instance=ExtResource("3_f63h6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 23)
+
+[node name="PintuDosen1" parent="Pintu" unique_id=205809737 instance=ExtResource("3_f63h6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 13)
+
+[node name="PintuDosen2" parent="Pintu" unique_id=1788834672 instance=ExtResource("3_f63h6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 3)
+
+[node name="PintuRuangan2" parent="Pintu" unique_id=276046096 instance=ExtResource("3_f63h6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 0, 3)
+
+[node name="PintuDosen3" parent="Pintu" unique_id=760472275 instance=ExtResource("3_f63h6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 0, 23)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1239086582]
+
+[node name="Spawn_Level1" type="Marker3D" parent="SpawnPoints" unique_id=1779539072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 34.4)
+
+[node name="Spawn_Level2" type="Marker3D" parent="SpawnPoints" unique_id=1305786799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="Spawn_Level3" type="Marker3D" parent="SpawnPoints" unique_id=101690975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="ResetPoints" type="Node3D" parent="." unique_id=1877230614]
+
+[node name="Reset_Level1" type="Marker3D" parent="ResetPoints" unique_id=483799455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 34.4)
+
+[node name="Reset_Level2" type="Marker3D" parent="ResetPoints" unique_id=71980545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="Reset_Level3" type="Marker3D" parent="ResetPoints" unique_id=1613112742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 28)
+
+[node name="PatrolWaypoints" type="Node3D" parent="." unique_id=233177215]
+
+[node name="SatpamA_L1" type="Node3D" parent="PatrolWaypoints" unique_id=1717712171]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamA_L1" unique_id=1013828380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 33)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamA_L1" unique_id=62415128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 33)
+
+[node name="SatpamA_L2L3" type="Node3D" parent="PatrolWaypoints" unique_id=1167247527]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamA_L2L3" unique_id=375595454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 15)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamA_L2L3" unique_id=842001035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 15)
+
+[node name="SatpamB1" type="Node3D" parent="PatrolWaypoints" unique_id=985714397]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamB1" unique_id=961001518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 3)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamB1" unique_id=2077332586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 27)
+
+[node name="SatpamB2" type="Node3D" parent="PatrolWaypoints" unique_id=1556561331]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamB2" unique_id=1064279510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 13)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamB2" unique_id=6395315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 27)
+
+[node name="SatpamC1" type="Node3D" parent="PatrolWaypoints" unique_id=2001520652]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=1895449765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 3)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=1563918032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
+
+[node name="WP_03" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=2085591098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 10.5)
+
+[node name="WP_04" type="Marker3D" parent="PatrolWaypoints/SatpamC1" unique_id=194153803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
+
+[node name="SatpamC2" type="Node3D" parent="PatrolWaypoints" unique_id=575679945]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=66433609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 10.5)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=1357021787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 10.5)
+
+[node name="SatpamC3" type="Node3D" parent="PatrolWaypoints" unique_id=1639254105]
+
+[node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC3" unique_id=1945429204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, 27)
+
+[node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC3" unique_id=238562994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 27)
+
+[editable path="Pintu/PintuUtama"]
+[editable path="Pintu/PintuRuangan1"]
+[editable path="Pintu/PintuDosen1"]
+[editable path="Pintu/PintuDosen2"]
+[editable path="Pintu/PintuRuangan2"]
+[editable path="Pintu/PintuDosen3"]
