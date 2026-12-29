@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://4tsvfk6i5xke"]
+
+[ext_resource type="Texture2D" uid="uid://dul6v8bhp8iun" path="res://assets/cutscene/cutscene_04.png" id="1_6jbdy"]
+[ext_resource type="Script" uid="uid://cvs1d843qcjp2" path="res://scenes/ui/MainMenu.cs" id="1_iwbf0"]
+[ext_resource type="AudioStream" uid="uid://cv2st1ng67cfo" path="res://assets/audio/bgm_intro.mp3" id="2_iwbf0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw0cd"]
+bg_color = Color(0.050980393, 0.08235294, 0.14901961, 0.8627451)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="MainMenu" type="Control" unique_id=1469188158]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iwbf0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=46111198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_6jbdy")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=396213753]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.023529412, 0.043137256, 0.08627451, 0.50980395)
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1840464495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 60
+
+[node name="LevelPanel" type="VBoxContainer" parent="ContentMargin" unique_id=314248041]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LevelTitle" type="Label" parent="ContentMargin/LevelPanel" unique_id=1131312864]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
+theme_override_font_sizes/font_size = 40
+text = "PILIH LEVEL"
+horizontal_alignment = 1
+
+[node name="LevelRow" type="HBoxContainer" parent="ContentMargin/LevelPanel" unique_id=55427119]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=1625978927]
+custom_minimum_size = Vector2(160, 120)
+layout_mode = 2
+text = "LEVEL 1
+"
+
+[node name="Level2Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=510250968]
+custom_minimum_size = Vector2(160, 120)
+layout_mode = 2
+text = "LEVEL 2
+"
+
+[node name="Level3Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=97938872]
+custom_minimum_size = Vector2(160, 120)
+layout_mode = 2
+text = "LEVEL 3"
+
+[node name="LevelStatusLabel" type="Label" parent="ContentMargin/LevelPanel" unique_id=41699988]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LevelBackButton" type="Button" parent="ContentMargin/LevelPanel" unique_id=709001463]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "KEMBALI"
+
+[node name="AboutPanel" type="VBoxContainer" parent="ContentMargin" unique_id=1595592810]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="AboutCard" type="PanelContainer" parent="ContentMargin/AboutPanel" unique_id=906527926]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_jw0cd")
+
+[node name="CardMargin" type="MarginContainer" parent="ContentMargin/AboutPanel/AboutCard" unique_id=2001649983]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="AboutBox" type="VBoxContainer" parent="ContentMargin/AboutPanel/AboutCard/CardMargin" unique_id=1387029923]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="AboutTitle" type="Label" parent="ContentMargin/AboutPanel/AboutCard/CardMargin/AboutBox" unique_id=2021386526]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
+theme_override_font_sizes/font_size = 32
+text = "TENTANG KAMI"
+horizontal_alignment = 1
+
+[node name="AboutBody" type="Label" parent="ContentMargin/AboutPanel/AboutCard/CardMargin/AboutBox" unique_id=154503016]
+layout_mode = 2
+text = "Game stealth 3D tentang mahasiswa yang telat ngumpulin tugas dan harus nyelinap masuk kampus sambil menghindari patroli satpam.
+
+Tim Pengembang
+Arian Dwi Putra · R. Neysa Rahma Velda · Tania Dwi Pangesti
+Tugas Besar Komputer Grafik Praktik - 2026"
+autowrap_mode = 3
+
+[node name="AboutBackButton" type="Button" parent="ContentMargin/AboutPanel" unique_id=1563820210]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "KEMBALI"
+
+[node name="MenuPanel" type="VBoxContainer" parent="ContentMargin" unique_id=1227280084]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="ContentMargin/MenuPanel" unique_id=216860032]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="ContentMargin/MenuPanel/HeaderBox" unique_id=2122349856]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
+theme_override_font_sizes/font_size = 64
+text = "SUBMIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="ContentMargin/MenuPanel/HeaderBox" unique_id=1974660555]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
+theme_override_font_sizes/font_size = 18
+text = "Hindari satpam. Submit tepat waktu."
+horizontal_alignment = 1
+
+[node name="ButtonBox" type="VBoxContainer" parent="ContentMargin/MenuPanel" unique_id=2037734532]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=185111897]
+layout_mode = 2
+text = "MULAI"
+
+[node name="AboutButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=2020231475]
+layout_mode = 2
+text = "TENTANG"
+
+[node name="QuitButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=287057261]
+layout_mode = 2
+text = "KELUAR"
+
+[node name="FooterLabel" type="Label" parent="." unique_id=385355597]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 377.0
+offset_right = 1072.0
+offset_bottom = 400.0
+text = "v1.0 · MIGRASIKAT"
+
+[node name="BgmAudio" type="AudioStreamPlayer" parent="." unique_id=753913309]
+stream = ExtResource("2_iwbf0")
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=847131676]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
