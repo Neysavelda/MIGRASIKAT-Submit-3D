@@ -3,6 +3,7 @@
 [ext_resource type="MeshLibrary" uid="uid://c334xdw7jwhcj" path="res://resource/peta_meshlib.res" id="1_8uvpe"]
 [ext_resource type="PackedScene" uid="uid://b7d3026uthqey" path="res://scenes/map/PintuUtama.tscn" id="2_3pmfa"]
 [ext_resource type="PackedScene" uid="uid://d24ml7hdnyw5b" path="res://scenes/map/PintuRuangan.tscn" id="3_f63h6"]
+[ext_resource type="PackedScene" uid="uid://dx1x7qk6o16cb" path="res://scenes/map/papan_ruang.tscn" id="4_f63h6"]
 
 [node name="MainGedungKampus" type="Node3D" unique_id=1810101446]
 
@@ -123,9 +124,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, 27)
 [node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC3" unique_id=238562994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 27)
 
+[node name="PapanRuangan" type="Node3D" parent="." unique_id=177239620]
+
+[node name="PapanRuangTU1" parent="PapanRuangan" unique_id=1525541113 instance=ExtResource("4_f63h6")]
+transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, 8.144, 1.3, 24.491396)
+
+[node name="LabelNama" parent="PapanRuangan/PapanRuangTU1" index="0" unique_id=1244195516]
+text = "RUANG TU 1"
+font_size = 79
+
+[node name="PapanRuangGuru21" parent="PapanRuangan" unique_id=1789787337 instance=ExtResource("4_f63h6")]
+transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, 8.144, 1.3, 4.490522)
+
+[node name="LabelNama" parent="PapanRuangan/PapanRuangGuru21" index="0" unique_id=1244195516]
+text = "RUANG GURU 2"
+font_size = 69
+
+[node name="LabelKode" parent="PapanRuangan/PapanRuangGuru21" index="2" unique_id=258542657]
+text = "R-103"
+
+[node name="PapanRuangGuru1" parent="PapanRuangan" unique_id=456151189 instance=ExtResource("4_f63h6")]
+transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, 8.144, 1.309351, 14.5515175)
+
+[node name="LabelNama" parent="PapanRuangan/PapanRuangGuru1" index="0" unique_id=1244195516]
+text = "RUANG GURU 1"
+font_size = 70
+
+[node name="LabelKode" parent="PapanRuangan/PapanRuangGuru1" index="2" unique_id=258542657]
+text = "R-102"
+
+[node name="PapanRuangTU2" parent="PapanRuangan" unique_id=2087573657 instance=ExtResource("4_f63h6")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 35.87576, 1.3, 4.447)
+
+[node name="LabelNama" parent="PapanRuangan/PapanRuangTU2" index="0" unique_id=1244195516]
+text = "RUANG TU 2"
+font_size = 81
+
+[node name="LabelKode" parent="PapanRuangan/PapanRuangTU2" index="2" unique_id=258542657]
+text = "R-104"
+
+[node name="PapanRuangGuru3" parent="PapanRuangan" unique_id=1347838990 instance=ExtResource("4_f63h6")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 35.876, 1.3, 24.652473)
+
+[node name="LabelNama" parent="PapanRuangan/PapanRuangGuru3" index="0" unique_id=1244195516]
+text = "RUANG GURU 3"
+font_size = 66
+
+[node name="LabelKode" parent="PapanRuangan/PapanRuangGuru3" index="2" unique_id=258542657]
+text = "R-105"
+
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]
 [editable path="Pintu/PintuDosen1"]
 [editable path="Pintu/PintuDosen2"]
 [editable path="Pintu/PintuRuangan2"]
 [editable path="Pintu/PintuDosen3"]
+[editable path="PapanRuangan/PapanRuangTU1"]
+[editable path="PapanRuangan/PapanRuangGuru21"]
+[editable path="PapanRuangan/PapanRuangGuru1"]
+[editable path="PapanRuangan/PapanRuangTU2"]
+[editable path="PapanRuangan/PapanRuangGuru3"]
