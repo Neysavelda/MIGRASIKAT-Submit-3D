@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dx1x7qk6o16cb"]
+
+[ext_resource type="PackedScene" uid="uid://vsojssta4tuj" path="res://assets/models/papan_ruang.glb" id="1_w53cf"]
+[ext_resource type="FontFile" uid="uid://ckfewfphb6uid" path="res://assets/fonts/title.ttf" id="2_cnuyb"]
+
+[node name="PapanRuang" type="Node3D" unique_id=1525541113]
+
+[node name="LabelNama" type="Label3D" parent="." unique_id=1244195516]
+transform = Transform3D(-0.9999416, 0, -0.010824323, 0, 1, 0, 0.010824323, 0, -0.9999416, 0.00054809387, 0.15577811, -0.074387886)
+pixel_size = 0.002
+text = "RUANG GURU"
+font = ExtResource("2_cnuyb")
+font_size = 74
+outline_size = 8
+
+[node name="papan_ruang2" parent="." unique_id=153699982 instance=ExtResource("1_w53cf")]
+
+[node name="LabelKode" type="Label3D" parent="." unique_id=258542657]
+transform = Transform3D(-0.9999732, 0, -0.00733699, 0, 1, 0, 0.00733699, 0, -0.9999732, 0, 0.34650984, -0.07470282)
+pixel_size = 0.002
+text = "R-101"
+font = ExtResource("2_cnuyb")
+font_size = 45
+outline_size = 8
