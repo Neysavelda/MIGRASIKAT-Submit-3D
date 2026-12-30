@@ -111,10 +111,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
 [node name="SatpamC2" type="Node3D" parent="PatrolWaypoints" unique_id=575679945]
 
 [node name="WP_01" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=66433609]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 8)
 
 [node name="WP_02" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=1357021787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 8)
+
+[node name="WP_03" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=1788398637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 13)
+
+[node name="WP_04" type="Marker3D" parent="PatrolWaypoints/SatpamC2" unique_id=1146591731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 13)
 
 [node name="SatpamC3" type="Node3D" parent="PatrolWaypoints" unique_id=1639254105]
 
