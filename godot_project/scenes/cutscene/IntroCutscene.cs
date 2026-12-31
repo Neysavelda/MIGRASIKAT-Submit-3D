@@ -30,6 +30,13 @@ public partial class IntroCutscene : Control
 		_alarmAudio = GetNodeOrNull<AudioStreamPlayer>("AlarmAudio");
 		_bgmAudio = GetNodeOrNull<AudioStreamPlayer>("BgmAudio");
 
+
+		AudioSettings.MuatDanTerapkan();
+		if (_bgmAudio != null)
+			_bgmAudio.Bus = AudioSettings.BusBgm;
+		if (_alarmAudio != null)
+			_alarmAudio.Bus = AudioSettings.BusSfx;
+			
 		TerapkanGayaSkip(_skipButton);
 
 		if (_alarmAudio != null)
