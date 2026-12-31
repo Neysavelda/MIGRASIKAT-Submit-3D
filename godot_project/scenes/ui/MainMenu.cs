@@ -11,22 +11,28 @@ public partial class MainMenu : Control
 	[ExportGroup("Visual & Transisi")]
 	[Export] public float DurasiFade = 0.45f;
 	[Export] public bool AktifkanZoomBg = true;
-	[Export] public string TeksJam = "23:59";
+	[Export] public string TeksJam = "23:57";
 
-	private readonly Color _warnaEmas = Color.FromHtml("#ffd05c");
-	private readonly Color _warnaPutih = Color.FromHtml("#eef1f7");
-	private readonly Color _warnaNormal = Color.FromHtml("#d0d7e6");
-	private readonly Color _warnaMuted = Color.FromHtml("#8d99b3");
+	private static readonly Color Emas = Color.FromHtml("#ffd05c");
+	private static readonly Color Putih = Color.FromHtml("#eef1f7");
+	private static readonly Color Normal = Color.FromHtml("#d0d7e6");
+	private static readonly Color Muted = Color.FromHtml("#8d99b3");
+	private static readonly Color BgCard = new(0.024f, 0.047f, 0.094f, 0.90f);
 
 	private TextureRect _background;
 	private ColorRect _fadeRect;
 	private AudioStreamPlayer _bgmAudio;
+	private MarginContainer _contentMargin;
 
 	private VBoxContainer _menuPanel;
 	private VBoxContainer _levelPanel;
 	private VBoxContainer _aboutPanel;
+	private VBoxContainer _tutorialPanel;
+	private VBoxContainer _settingsPanel;
 
 	private Button _startButton;
+	private Button _tutorialButton;
+	private Button _settingsButton;
 	private Button _aboutButton;
 	private Button _quitButton;
 	private Button _level1Button;
@@ -34,7 +40,14 @@ public partial class MainMenu : Control
 	private Button _level3Button;
 	private Button _levelBackButton;
 	private Button _aboutBackButton;
+	private Button _tutorialBackButton;
+	private Button _settingsBackButton;
 	private Label _levelStatusLabel;
+
+	private HSlider _bgmSlider;
+	private HSlider _sfxSlider;
+	private Label _bgmValue;
+	private Label _sfxValue;
 
 	private readonly List<Button> _menuButtons = new();
 	private readonly Dictionary<Button, string> _originalTexts = new();
@@ -43,15 +56,25 @@ public partial class MainMenu : Control
 
 	public override void _Ready()
 	{
+		AudioSettings.MuatDanTerapkan();
+
 		_background = GetNode<TextureRect>("Background");
 		_fadeRect = GetNode<ColorRect>("FadeRect");
 		_bgmAudio = GetNodeOrNull<AudioStreamPlayer>("BgmAudio");
+		_contentMargin = GetNodeOrNull<MarginContainer>("ContentMargin");
+
+		if (_bgmAudio != null)
+			_bgmAudio.Bus = AudioSettings.BusBgm;
 
 		_menuPanel = GetNode<VBoxContainer>("ContentMargin/MenuPanel");
 		_levelPanel = GetNode<VBoxContainer>("ContentMargin/LevelPanel");
 		_aboutPanel = GetNode<VBoxContainer>("ContentMargin/AboutPanel");
+		_tutorialPanel = GetNode<VBoxContainer>("ContentMargin/TutorialPanel");
+		_settingsPanel = GetNode<VBoxContainer>("ContentMargin/SettingsPanel");
 
 		_startButton = GetNode<Button>("ContentMargin/MenuPanel/ButtonBox/StartButton");
+		_tutorialButton = GetNode<Button>("ContentMargin/MenuPanel/ButtonBox/TutorialButton");
+		_settingsButton = GetNode<Button>("ContentMargin/MenuPanel/ButtonBox/SettingsButton");
 		_aboutButton = GetNode<Button>("ContentMargin/MenuPanel/ButtonBox/AboutButton");
 		_quitButton = GetNode<Button>("ContentMargin/MenuPanel/ButtonBox/QuitButton");
 
@@ -62,16 +85,22 @@ public partial class MainMenu : Control
 		_levelStatusLabel = GetNodeOrNull<Label>("ContentMargin/LevelPanel/LevelStatusLabel");
 
 		_aboutBackButton = GetNode<Button>("ContentMargin/AboutPanel/AboutBackButton");
+		_tutorialBackButton = GetNode<Button>("ContentMargin/TutorialPanel/TutorialBackButton");
+		_settingsBackButton = GetNode<Button>("ContentMargin/SettingsPanel/SettingsBackButton");
 
-		// Pastikan FadeRect full screen dan tidak memblokir klik
+		_bgmSlider = GetNode<HSlider>("ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow/BgmSlider");
+		_sfxSlider = GetNode<HSlider>("ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow/SfxSlider");
+		_bgmValue = GetNode<Label>("ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow/BgmHeader/BgmValue");
+		_sfxValue = GetNode<Label>("ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow/SfxHeader/SfxValue");
+
 		_fadeRect.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 		_fadeRect.MouseFilter = MouseFilterEnum.Ignore;
 
-		// Terapkan tampilan Stealth Poster rata kiri ke node yang sudah ada
 		TerapkanGayaStealthPoster();
 
-		// Sambungkan aksi tombol
 		_startButton.Pressed += () => TukarPanel(_levelPanel);
+		_tutorialButton.Pressed += () => TukarPanel(_tutorialPanel);
+		_settingsButton.Pressed += () => TukarPanel(_settingsPanel);
 		_aboutButton.Pressed += () => TukarPanel(_aboutPanel);
 		_quitButton.Pressed += OnQuitPressed;
 
@@ -81,11 +110,30 @@ public partial class MainMenu : Control
 
 		_levelBackButton.Pressed += () => TukarPanel(_menuPanel);
 		_aboutBackButton.Pressed += () => TukarPanel(_menuPanel);
+		_tutorialBackButton.Pressed += () => TukarPanel(_menuPanel);
+		_settingsBackButton.Pressed += () => TukarPanel(_menuPanel);
 
-		// Kondisi awal panel
+		_bgmSlider.ValueChanged += val =>
+		{
+			float f = (float)val;
+			AudioSettings.SetBgmVolume(f);
+			_bgmValue.Text = $"{Mathf.RoundToInt(f * 100)}%";
+		};
+
+		_sfxSlider.ValueChanged += val =>
+		{
+			float f = (float)val;
+			AudioSettings.SetSfxVolume(f);
+			_sfxValue.Text = $"{Mathf.RoundToInt(f * 100)}%";
+		};
+
+		SinkronkanSlider();
+
 		_menuPanel.Visible = true;
 		_levelPanel.Visible = false;
 		_aboutPanel.Visible = false;
+		_tutorialPanel.Visible = false;
+		_settingsPanel.Visible = false;
 		SetMenuAktif(_startButton);
 
 		if (_bgmAudio != null && _bgmAudio.Stream != null && !_bgmAudio.Playing)
@@ -94,7 +142,6 @@ public partial class MainMenu : Control
 		if (AktifkanZoomBg && _background != null)
 			MulaiZoomBackground();
 
-		// Fade in dari hitam saat menu pertama tampil
 		_fadeRect.Modulate = new Color(1, 1, 1, 1.0f);
 		Tween fadeIn = CreateTween();
 		fadeIn.TweenProperty(_fadeRect, "modulate:a", 0.0f, DurasiFade);
@@ -104,7 +151,12 @@ public partial class MainMenu : Control
 	{
 		if (_sedangTransisi) return;
 
-		if (@event.IsActionPressed("ui_cancel") && (_levelPanel.Visible || _aboutPanel.Visible))
+		bool diSubPanel = _levelPanel.Visible
+			|| _aboutPanel.Visible
+			|| _tutorialPanel.Visible
+			|| _settingsPanel.Visible;
+
+		if (@event.IsActionPressed("ui_cancel") && diSubPanel)
 			TukarPanel(_menuPanel);
 	}
 
@@ -114,17 +166,14 @@ public partial class MainMenu : Control
 		Font uiFont = MuatFont("res://assets/fonts/ui.ttf");
 		Font monoFont = MuatFont("res://assets/fonts/mono.ttf") ?? uiFont;
 
-		// 1. Gradien gelap dari kiri ke kanan (kanan tetap terang)
 		BuatGradienKiri();
 
-		// 2. Margin konten & dorong semua panel ke sisi kiri
-		var contentMargin = GetNodeOrNull<MarginContainer>("ContentMargin");
-		if (contentMargin != null)
+		if (_contentMargin != null)
 		{
-			contentMargin.AddThemeConstantOverride("margin_left", 72);
-			contentMargin.AddThemeConstantOverride("margin_top", 56);
-			contentMargin.AddThemeConstantOverride("margin_right", 72);
-			contentMargin.AddThemeConstantOverride("margin_bottom", 64);
+			_contentMargin.AddThemeConstantOverride("margin_left", 72);
+			_contentMargin.AddThemeConstantOverride("margin_top", 56);
+			_contentMargin.AddThemeConstantOverride("margin_right", 72);
+			_contentMargin.AddThemeConstantOverride("margin_bottom", 64);
 		}
 
 		_menuPanel.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
@@ -142,7 +191,6 @@ public partial class MainMenu : Control
 		_aboutPanel.Alignment = BoxContainer.AlignmentMode.Center;
 		_aboutPanel.AddThemeConstantOverride("separation", 20);
 
-		// 3. Header: ■ 23:57 + garis tipis + SUBMIT + Subtitle
 		var headerBox = GetNodeOrNull<VBoxContainer>("ContentMargin/MenuPanel/HeaderBox");
 		if (headerBox != null)
 		{
@@ -152,19 +200,18 @@ public partial class MainMenu : Control
 			var deadlineBox = new HBoxContainer();
 			deadlineBox.AddThemeConstantOverride("separation", 10);
 
-			var amberSquare = new ColorRect
+			deadlineBox.AddChild(new ColorRect
 			{
-				Color = _warnaEmas,
+				Color = Emas,
 				CustomMinimumSize = new Vector2(10, 10),
 				SizeFlagsVertical = SizeFlags.ShrinkCenter,
 				MouseFilter = MouseFilterEnum.Ignore
-			};
-			deadlineBox.AddChild(amberSquare);
+			});
 
 			var clockLabel = new Label { Text = TeksJam };
 			if (monoFont != null) clockLabel.AddThemeFontOverride("font", monoFont);
 			clockLabel.AddThemeFontSizeOverride("font_size", 17);
-			clockLabel.AddThemeColorOverride("font_color", _warnaPutih);
+			clockLabel.AddThemeColorOverride("font_color", Putih);
 			deadlineBox.AddChild(clockLabel);
 
 			headerBox.AddChild(deadlineBox);
@@ -187,7 +234,7 @@ public partial class MainMenu : Control
 			if (titleFont != null) titleLabel.AddThemeFontOverride("font", titleFont);
 			titleLabel.HorizontalAlignment = HorizontalAlignment.Left;
 			titleLabel.AddThemeFontSizeOverride("font_size", 82);
-			titleLabel.AddThemeColorOverride("font_color", _warnaEmas);
+			titleLabel.AddThemeColorOverride("font_color", Emas);
 			titleLabel.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.45f));
 			titleLabel.AddThemeConstantOverride("shadow_offset_x", 0);
 			titleLabel.AddThemeConstantOverride("shadow_offset_y", 4);
@@ -199,22 +246,17 @@ public partial class MainMenu : Control
 			if (uiFont != null) subtitleLabel.AddThemeFontOverride("font", uiFont);
 			subtitleLabel.HorizontalAlignment = HorizontalAlignment.Left;
 			subtitleLabel.AddThemeFontSizeOverride("font_size", 16);
-			subtitleLabel.AddThemeColorOverride("font_color", new Color(_warnaPutih, 0.9f));
+			subtitleLabel.AddThemeColorOverride("font_color", new Color(Putih, 0.9f));
 		}
 
-		// 4. Tombol Menu Utama (teks tajam tanpa kotak + garis kiri emas)
-		var buttonBox = GetNodeOrNull<VBoxContainer>("ContentMargin/MenuPanel/ButtonBox");
-		if (buttonBox != null)
-		{
-			buttonBox.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
-			buttonBox.CustomMinimumSize = new Vector2(260, 0);
-			buttonBox.AddThemeConstantOverride("separation", 10);
-		}
+		var buttonBox = GetNode<VBoxContainer>("ContentMargin/MenuPanel/ButtonBox");
+		buttonBox.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+		buttonBox.CustomMinimumSize = new Vector2(260, 0);
+		buttonBox.AddThemeConstantOverride("separation", 8);
 
 		_menuButtons.Clear();
-		foreach (Button btn in new[] { _startButton, _aboutButton, _quitButton })
+		foreach (Button btn in new[] { _startButton, _tutorialButton, _settingsButton, _aboutButton, _quitButton })
 		{
-			if (btn == null) continue;
 			_menuButtons.Add(btn);
 			_originalTexts[btn] = btn.Text;
 
@@ -230,14 +272,13 @@ public partial class MainMenu : Control
 			b.FocusEntered += () => SetMenuAktif(b);
 		}
 
-		// 5. LevelPanel (tetap di kiri, kotak tajam senada)
 		var levelTitle = GetNodeOrNull<Label>("ContentMargin/LevelPanel/LevelTitle");
 		if (levelTitle != null)
 		{
 			if (titleFont != null) levelTitle.AddThemeFontOverride("font", titleFont);
 			levelTitle.HorizontalAlignment = HorizontalAlignment.Left;
 			levelTitle.AddThemeFontSizeOverride("font_size", 46);
-			levelTitle.AddThemeColorOverride("font_color", _warnaEmas);
+			levelTitle.AddThemeColorOverride("font_color", Emas);
 		}
 
 		var levelRow = GetNodeOrNull<HBoxContainer>("ContentMargin/LevelPanel/LevelRow");
@@ -255,30 +296,14 @@ public partial class MainMenu : Control
 			if (uiFont != null) _levelStatusLabel.AddThemeFontOverride("font", uiFont);
 			_levelStatusLabel.HorizontalAlignment = HorizontalAlignment.Left;
 			_levelStatusLabel.AddThemeFontSizeOverride("font_size", 14);
-			_levelStatusLabel.AddThemeColorOverride("font_color", _warnaEmas);
+			_levelStatusLabel.AddThemeColorOverride("font_color", Emas);
 		}
 
-		// 6. AboutPanel (sudut tajam, aksen garis emas di kiri saja)
 		var aboutCard = GetNodeOrNull<PanelContainer>("ContentMargin/AboutPanel/AboutCard");
 		if (aboutCard != null)
 		{
 			aboutCard.SizeFlagsHorizontal = SizeFlags.Fill;
-			var cardBox = new StyleBoxFlat
-			{
-				BgColor = new Color(0.024f, 0.047f, 0.094f, 0.86f),
-				BorderColor = new Color(1, 1, 1, 0.14f),
-				BorderWidthLeft = 3,
-				BorderWidthTop = 1,
-				BorderWidthRight = 1,
-				BorderWidthBottom = 1
-			};
-			cardBox.SetCornerRadiusAll(0);
-			aboutCard.AddThemeStyleboxOverride("panel", cardBox);
-			// Timpa warna khusus sisi kiri agar jadi aksen emas? Gunakan panel border kiri emas:
-			cardBox.BorderColor = _warnaEmas;
-			cardBox.BorderWidthTop = 0;
-			cardBox.BorderWidthRight = 0;
-			cardBox.BorderWidthBottom = 0;
+			aboutCard.AddThemeStyleboxOverride("panel", BuatBoxTajam(BgCard, Emas, 3, 0, 0, 0));
 		}
 
 		var cardMargin = GetNodeOrNull<MarginContainer>("ContentMargin/AboutPanel/AboutCard/CardMargin");
@@ -296,7 +321,7 @@ public partial class MainMenu : Control
 			if (titleFont != null) aboutTitle.AddThemeFontOverride("font", titleFont);
 			aboutTitle.HorizontalAlignment = HorizontalAlignment.Left;
 			aboutTitle.AddThemeFontSizeOverride("font_size", 36);
-			aboutTitle.AddThemeColorOverride("font_color", _warnaEmas);
+			aboutTitle.AddThemeColorOverride("font_color", Emas);
 		}
 
 		var aboutBody = GetNodeOrNull<Label>("ContentMargin/AboutPanel/AboutCard/CardMargin/AboutBox/AboutBody");
@@ -307,28 +332,67 @@ public partial class MainMenu : Control
 			aboutBody.AutowrapMode = TextServer.AutowrapMode.WordSmart;
 			aboutBody.CustomMinimumSize = new Vector2(390, 0);
 			aboutBody.AddThemeFontSizeOverride("font_size", 15);
-			aboutBody.AddThemeColorOverride("font_color", _warnaPutih);
+			aboutBody.AddThemeColorOverride("font_color", Putih);
 			aboutBody.AddThemeConstantOverride("line_spacing", 4);
 		}
 
-		// 7. Tombol KEMBALI (dua panel)
-		PasangTombolSekunder(_levelBackButton, uiFont);
-		PasangTombolSekunder(_aboutBackButton, uiFont);
+		foreach (Button btn in new[] { _levelBackButton, _aboutBackButton, _tutorialBackButton, _settingsBackButton })
+			PasangTombolSekunder(btn, uiFont);
 
-		// 8. FooterLabel di pojok kiri bawah
 		var footer = GetNodeOrNull<Label>("FooterLabel");
 		if (footer != null)
 		{
 			if (monoFont != null) footer.AddThemeFontOverride("font", monoFont);
 			footer.HorizontalAlignment = HorizontalAlignment.Left;
 			footer.AddThemeFontSizeOverride("font_size", 13);
-			footer.AddThemeColorOverride("font_color", new Color(_warnaMuted, 0.78f));
+			footer.AddThemeColorOverride("font_color", new Color(Muted, 0.78f));
 			footer.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomLeft);
 			footer.OffsetLeft = 72;
 			footer.OffsetRight = 420;
 			footer.OffsetTop = -44;
 			footer.OffsetBottom = -20;
 		}
+	}
+
+	private static Font MuatFont(string path)
+	{
+		return ResourceLoader.Exists(path) ? ResourceLoader.Load<Font>(path) : null;
+	}
+
+	private static StyleBoxFlat BuatBoxTajam(Color bg, Color borderColor, int borderLeft, int borderOther, int padH, int padV)
+	{
+		var box = new StyleBoxFlat
+		{
+			BgColor = bg,
+			BorderColor = borderColor,
+			BorderWidthLeft = borderLeft,
+			BorderWidthTop = borderOther,
+			BorderWidthRight = borderOther,
+			BorderWidthBottom = borderOther,
+			ContentMarginLeft = padH,
+			ContentMarginRight = padH,
+			ContentMarginTop = padV,
+			ContentMarginBottom = padV
+		};
+		box.SetCornerRadiusAll(0);
+		return box;
+	}
+
+	private static StyleBoxFlat BuatStyleMenu(bool aktif)
+	{
+		return new StyleBoxFlat
+		{
+			BgColor = new Color(0, 0, 0, 0),
+			BorderColor = Emas,
+			BorderWidthLeft = aktif ? 3 : 0,
+			BorderWidthTop = 0,
+			BorderWidthRight = 0,
+			BorderWidthBottom = 0,
+			ContentMarginLeft = aktif ? 18 : 4,
+			ContentMarginRight = 12,
+			ContentMarginTop = 6,
+			ContentMarginBottom = 6
+		};
 	}
 
 	private void BuatGradienKiri()
@@ -340,14 +404,16 @@ public partial class MainMenu : Control
 			overlay.MouseFilter = MouseFilterEnum.Ignore;
 		}
 
-		var grad = new Gradient();
-		grad.Offsets = new float[] { 0.0f, 0.28f, 0.56f, 1.0f };
-		grad.Colors = new Color[]
+		var grad = new Gradient
 		{
-			new Color(0.02f, 0.04f, 0.09f, 0.90f),
-			new Color(0.02f, 0.04f, 0.09f, 0.62f),
-			new Color(0.02f, 0.04f, 0.09f, 0.12f),
-			new Color(0.02f, 0.04f, 0.09f, 0.00f)
+			Offsets = new float[] { 0.0f, 0.28f, 0.56f, 1.0f },
+			Colors = new Color[]
+			{
+				new Color(0.02f, 0.04f, 0.09f, 0.90f),
+				new Color(0.02f, 0.04f, 0.09f, 0.62f),
+				new Color(0.02f, 0.04f, 0.09f, 0.12f),
+				new Color(0.02f, 0.04f, 0.09f, 0.00f)
+			}
 		};
 
 		var gradTex = new GradientTexture2D
@@ -375,23 +441,6 @@ public partial class MainMenu : Control
 			MoveChild(gradRect, overlay.GetIndex() + 1);
 	}
 
-	private StyleBoxFlat BuatStyleMenu(bool aktif)
-	{
-		return new StyleBoxFlat
-		{
-			BgColor = new Color(0, 0, 0, 0),
-			BorderColor = _warnaEmas,
-			BorderWidthLeft = aktif ? 3 : 0,
-			BorderWidthTop = 0,
-			BorderWidthRight = 0,
-			BorderWidthBottom = 0,
-			ContentMarginLeft = aktif ? 18 : 4,
-			ContentMarginRight = 12,
-			ContentMarginTop = 6,
-			ContentMarginBottom = 6
-		};
-	}
-
 	private void SetMenuAktif(Button target)
 	{
 		foreach (Button btn in _menuButtons)
@@ -403,54 +452,32 @@ public partial class MainMenu : Control
 			btn.AddThemeStyleboxOverride("normal", BuatStyleMenu(aktif));
 			btn.AddThemeStyleboxOverride("hover", BuatStyleMenu(true));
 			btn.AddThemeStyleboxOverride("pressed", BuatStyleMenu(true));
-			btn.AddThemeColorOverride("font_color", aktif ? _warnaEmas : _warnaNormal);
-			btn.AddThemeColorOverride("font_hover_color", _warnaEmas);
-			btn.AddThemeColorOverride("font_pressed_color", _warnaEmas);
+			btn.AddThemeColorOverride("font_color", aktif ? Emas : Normal);
+			btn.AddThemeColorOverride("font_hover_color", Emas);
+			btn.AddThemeColorOverride("font_pressed_color", Emas);
 		}
 	}
 
 	private void HiasTombolLevel(Button btn, Font uiFont)
 	{
-		if (btn == null) return;
-
+		btn.Text = btn.Text.Trim();
 		btn.CustomMinimumSize = new Vector2(124, 84);
 		btn.MouseDefaultCursorShape = CursorShape.PointingHand;
 		btn.AddThemeFontSizeOverride("font_size", 17);
 		if (uiFont != null) btn.AddThemeFontOverride("font", uiFont);
 
-		StyleBoxFlat BoxLevel(Color bg, Color border, int kiri)
-		{
-			var box = new StyleBoxFlat
-			{
-				BgColor = bg,
-				BorderColor = border,
-				BorderWidthLeft = kiri,
-				BorderWidthTop = 1,
-				BorderWidthRight = 1,
-				BorderWidthBottom = 1,
-				ContentMarginLeft = 12,
-				ContentMarginRight = 12,
-				ContentMarginTop = 10,
-				ContentMarginBottom = 10
-			};
-			box.SetCornerRadiusAll(0);
-			return box;
-		}
-
-		btn.AddThemeStyleboxOverride("normal", BoxLevel(new Color(0.03f, 0.06f, 0.12f, 0.84f), new Color(1, 1, 1, 0.22f), 3));
-		btn.AddThemeStyleboxOverride("hover", BoxLevel(new Color(0.07f, 0.12f, 0.23f, 0.94f), _warnaEmas, 4));
-		btn.AddThemeStyleboxOverride("pressed", BoxLevel(new Color(0.05f, 0.09f, 0.18f, 0.95f), _warnaEmas, 4));
+		btn.AddThemeStyleboxOverride("normal", BuatBoxTajam(new Color(0.03f, 0.06f, 0.12f, 0.84f), new Color(1, 1, 1, 0.22f), 3, 1, 12, 10));
+		btn.AddThemeStyleboxOverride("hover", BuatBoxTajam(new Color(0.07f, 0.12f, 0.23f, 0.94f), Emas, 4, 1, 12, 10));
+		btn.AddThemeStyleboxOverride("pressed", BuatBoxTajam(new Color(0.05f, 0.09f, 0.18f, 0.95f), Emas, 4, 1, 12, 10));
 		btn.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
 
-		btn.AddThemeColorOverride("font_color", _warnaPutih);
-		btn.AddThemeColorOverride("font_hover_color", _warnaEmas);
-		btn.AddThemeColorOverride("font_pressed_color", _warnaEmas);
+		btn.AddThemeColorOverride("font_color", Putih);
+		btn.AddThemeColorOverride("font_hover_color", Emas);
+		btn.AddThemeColorOverride("font_pressed_color", Emas);
 	}
 
 	private void PasangTombolSekunder(Button btn, Font uiFont)
 	{
-		if (btn == null) return;
-
 		_originalTexts[btn] = btn.Text;
 		btn.Alignment = HorizontalAlignment.Left;
 		btn.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
@@ -464,18 +491,22 @@ public partial class MainMenu : Control
 		btn.AddThemeStyleboxOverride("pressed", BuatStyleMenu(true));
 		btn.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
 
-		btn.AddThemeColorOverride("font_color", _warnaNormal);
-		btn.AddThemeColorOverride("font_hover_color", _warnaEmas);
-		btn.AddThemeColorOverride("font_pressed_color", _warnaEmas);
+		btn.AddThemeColorOverride("font_color", Normal);
+		btn.AddThemeColorOverride("font_hover_color", Emas);
+		btn.AddThemeColorOverride("font_pressed_color", Emas);
 
 		Button b = btn;
 		b.MouseEntered += () => b.Text = $"▸  {_originalTexts[b]}";
 		b.MouseExited += () => b.Text = _originalTexts[b];
 	}
 
-	private static Font MuatFont(string path)
+	private void SinkronkanSlider()
 	{
-		return ResourceLoader.Exists(path) ? ResourceLoader.Load<Font>(path) : null;
+		AudioSettings.MuatDanTerapkan();
+		_bgmSlider.SetValueNoSignal(AudioSettings.BgmVolume);
+		_bgmValue.Text = $"{Mathf.RoundToInt(AudioSettings.BgmVolume * 100)}%";
+		_sfxSlider.SetValueNoSignal(AudioSettings.SfxVolume);
+		_sfxValue.Text = $"{Mathf.RoundToInt(AudioSettings.SfxVolume * 100)}%";
 	}
 
 	private void TukarPanel(VBoxContainer target)
@@ -485,9 +516,14 @@ public partial class MainMenu : Control
 		if (_levelStatusLabel != null)
 			_levelStatusLabel.Text = "";
 
+		if (target == _settingsPanel)
+			SinkronkanSlider();
+
 		_menuPanel.Visible = target == _menuPanel;
 		_levelPanel.Visible = target == _levelPanel;
 		_aboutPanel.Visible = target == _aboutPanel;
+		_tutorialPanel.Visible = target == _tutorialPanel;
+		_settingsPanel.Visible = target == _settingsPanel;
 
 		if (target == _menuPanel)
 			SetMenuAktif(_startButton);
@@ -519,10 +555,15 @@ public partial class MainMenu : Control
 	{
 		_sedangTransisi = true;
 
-		_level1Button.Disabled = true;
-		_level2Button.Disabled = true;
-		_level3Button.Disabled = true;
-		_levelBackButton.Disabled = true;
+		foreach (Button btn in new[]
+		{
+			_startButton, _tutorialButton, _settingsButton, _aboutButton, _quitButton,
+			_level1Button, _level2Button, _level3Button,
+			_levelBackButton, _aboutBackButton, _tutorialBackButton, _settingsBackButton
+		})
+		{
+			if (btn != null && IsInstanceValid(btn)) btn.Disabled = true;
+		}
 
 		Tween tween = CreateTween().SetParallel(true);
 		tween.TweenProperty(_fadeRect, "modulate:a", 1.0f, DurasiFade);

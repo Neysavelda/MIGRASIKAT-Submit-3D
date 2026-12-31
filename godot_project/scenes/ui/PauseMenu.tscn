@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/PauseMenu.cs" id="1_pause"]
+[ext_resource type="FontFile" path="res://assets/fonts/title.ttf" id="2_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui.ttf" id="3_ui"]
+[ext_resource type="FontFile" path="res://assets/fonts/mono.ttf" id="4_mono"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.0235, 0.0471, 0.0941, 0.902)
+border_width_left = 3
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1098, 0.1412, 0.2118, 0.9608)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0314, 0.0588, 0.1216, 0.8784)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2196)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.102, 0.1608, 0.2784, 0.9804)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 0.1608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hl"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9333, 0.9451, 0.9686, 1)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_pause")
+
+[node name="PauseOverlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196, 0.0392, 0.0902, 0.7216)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="PauseOverlay/Center"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="MenuView" type="VBoxContainer" parent="PauseOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BadgeLabel" type="Label" parent="PauseOverlay/Center/Card/MenuView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5529, 0.6, 0.702, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 12
+text = "■  PERMAINAN DIJEDA"
+
+[node name="TitleLabel" type="Label" parent="PauseOverlay/Center/Card/MenuView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 46
+text = "JEDA"
+
+[node name="Divider" type="ColorRect" parent="PauseOverlay/Center/Card/MenuView"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.1412)
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Card/MenuView"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "LANJUT"
+
+[node name="SettingsButton" type="Button" parent="PauseOverlay/Center/Card/MenuView"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "PENGATURAN"
+
+[node name="RestartButton" type="Button" parent="PauseOverlay/Center/Card/MenuView"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "ULANG LEVEL"
+
+[node name="MainMenuButton" type="Button" parent="PauseOverlay/Center/Card/MenuView"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "MENU UTAMA"
+
+[node name="SettingsView" type="VBoxContainer" parent="PauseOverlay/Center/Card"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SettingsTitle" type="Label" parent="PauseOverlay/Center/Card/SettingsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 36
+text = "PENGATURAN"
+
+[node name="BgmRow" type="VBoxContainer" parent="PauseOverlay/Center/Card/SettingsView"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BgmHeader" type="HBoxContainer" parent="PauseOverlay/Center/Card/SettingsView/BgmRow"]
+layout_mode = 2
+
+[node name="BgmLabel" type="Label" parent="PauseOverlay/Center/Card/SettingsView/BgmRow/BgmHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 15
+text = "Musik Latar (BGM)"
+
+[node name="BgmValue" type="Label" parent="PauseOverlay/Center/Card/SettingsView/BgmRow/BgmHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BgmSlider" type="HSlider" parent="PauseOverlay/Center/Card/SettingsView/BgmRow"]
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hl")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxRow" type="VBoxContainer" parent="PauseOverlay/Center/Card/SettingsView"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SfxHeader" type="HBoxContainer" parent="PauseOverlay/Center/Card/SettingsView/SfxRow"]
+layout_mode = 2
+
+[node name="SfxLabel" type="Label" parent="PauseOverlay/Center/Card/SettingsView/SfxRow/SfxHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 15
+text = "Efek Suara (SFX)"
+
+[node name="SfxValue" type="Label" parent="PauseOverlay/Center/Card/SettingsView/SfxRow/SfxHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxSlider" type="HSlider" parent="PauseOverlay/Center/Card/SettingsView/SfxRow"]
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hl")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BackButton" type="Button" parent="PauseOverlay/Center/Card/SettingsView"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "KEMBALI"

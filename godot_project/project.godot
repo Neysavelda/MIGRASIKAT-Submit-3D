@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Submit_MIGRASIKAT"
+run/main_scene="uid://4tsvfk6i5xke"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 

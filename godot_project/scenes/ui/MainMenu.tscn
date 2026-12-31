@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dul6v8bhp8iun" path="res://assets/cutscene/cutscene_04.png" id="1_6jbdy"]
 [ext_resource type="Script" uid="uid://cvs1d843qcjp2" path="res://scenes/ui/MainMenu.cs" id="1_iwbf0"]
 [ext_resource type="AudioStream" uid="uid://cv2st1ng67cfo" path="res://assets/audio/bgm_intro.mp3" id="2_iwbf0"]
+[ext_resource type="FontFile" uid="uid://ckfewfphb6uid" path="res://assets/fonts/title.ttf" id="3_title"]
+[ext_resource type="FontFile" uid="uid://b3ct4dc7u83du" path="res://assets/fonts/ui.ttf" id="4_ui"]
+[ext_resource type="FontFile" uid="uid://l1haw1mnecvt" path="res://assets/fonts/mono.ttf" id="5_mono"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw0cd"]
 bg_color = Color(0.050980393, 0.08235294, 0.14901961, 0.8627451)
@@ -15,6 +18,56 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_sharp"]
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+bg_color = Color(0.0235, 0.0471, 0.0941, 0.902)
+border_width_left = 3
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0314, 0.0588, 0.1216, 0.8784)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2196)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.102, 0.1608, 0.2784, 0.9804)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 0.1608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hl"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9333, 0.9451, 0.9686, 1)
 
 [node name="MainMenu" type="Control" unique_id=1469188158]
 clip_contents = true
@@ -150,6 +203,243 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "KEMBALI"
 
+[node name="TutorialPanel" type="VBoxContainer" parent="ContentMargin" unique_id=2099634651]
+visible = false
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TutorialCard" type="PanelContainer" parent="ContentMargin/TutorialPanel" unique_id=662416841]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_sharp")
+
+[node name="TutorialBox" type="VBoxContainer" parent="ContentMargin/TutorialPanel/TutorialCard" unique_id=1237324560]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TutorialTitle" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=1778103847]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 36
+text = "TUTORIAL"
+
+[node name="ControlRow1" type="HBoxContainer" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=75359979]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Key1" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow1" unique_id=1723753598]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 14
+text = "WASD / PANAH"
+
+[node name="Desc1" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow1" unique_id=1691043934]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 14
+text = "Bergerak mengendap-endap"
+autowrap_mode = 3
+
+[node name="ControlRow2" type="HBoxContainer" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=1933559377]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Key2" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow2" unique_id=339442525]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 14
+text = "[E]"
+
+[node name="Desc2" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow2" unique_id=1958730618]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 14
+text = "Interaksi: kunci, pintu, loker, & meja tugas"
+autowrap_mode = 3
+
+[node name="ControlRow3" type="HBoxContainer" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=1053690477]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Key3" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow3" unique_id=1777012938]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 14
+text = "[ESC]"
+
+[node name="Desc3" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow3" unique_id=1026075254]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 14
+text = "Jeda permainan / kembali"
+autowrap_mode = 3
+
+[node name="Divider" type="ColorRect" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=375924028]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.1412)
+
+[node name="TipsLabel" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox" unique_id=1645792233]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_constants/line_spacing = 5
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 14
+text = "• Hindari sorotan senter satpam (Biru: dekat, Kuning: luas & lambat, Merah: luas & cepat).
+• Masuk ke loker di koridor saat satpam melintas.
+• Kumpulkan kunci, buka ruang dosen, dan letakkan tugas sebelum pukul 06:00."
+autowrap_mode = 3
+
+[node name="TutorialBackButton" type="Button" parent="ContentMargin/TutorialPanel" unique_id=1323296006]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "KEMBALI"
+alignment = 0
+
+[node name="SettingsPanel" type="VBoxContainer" parent="ContentMargin" unique_id=521415472]
+visible = false
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SettingsCard" type="PanelContainer" parent="ContentMargin/SettingsPanel" unique_id=1504764852]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_sharp")
+
+[node name="SettingsBox" type="VBoxContainer" parent="ContentMargin/SettingsPanel/SettingsCard" unique_id=1372891795]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SettingsTitle" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox" unique_id=275963661]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 36
+text = "PENGATURAN"
+
+[node name="BgmRow" type="VBoxContainer" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox" unique_id=1608530650]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BgmHeader" type="HBoxContainer" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow" unique_id=144085763]
+layout_mode = 2
+
+[node name="BgmLabel" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow/BgmHeader" unique_id=784285617]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 15
+text = "Musik Latar (BGM)"
+
+[node name="BgmValue" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow/BgmHeader" unique_id=932277063]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BgmSlider" type="HSlider" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/BgmRow" unique_id=1607545443]
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hl")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxRow" type="VBoxContainer" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox" unique_id=1657704461]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SfxHeader" type="HBoxContainer" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow" unique_id=811625289]
+layout_mode = 2
+
+[node name="SfxLabel" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow/SfxHeader" unique_id=1869192207]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 15
+text = "Efek Suara (SFX)"
+
+[node name="SfxValue" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow/SfxHeader" unique_id=259014013]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxSlider" type="HSlider" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox/SfxRow" unique_id=15174650]
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hl")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="NoteLabel" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox" unique_id=1572007058]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5529, 0.6, 0.702, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 12
+text = "Pengaturan disimpan otomatis di perangkat ini."
+autowrap_mode = 3
+
+[node name="SettingsBackButton" type="Button" parent="ContentMargin/SettingsPanel" unique_id=1662754260]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "KEMBALI"
+alignment = 0
+
 [node name="MenuPanel" type="VBoxContainer" parent="ContentMargin" unique_id=1227280084]
 layout_mode = 2
 theme_override_constants/separation = 32
@@ -184,6 +474,14 @@ theme_override_constants/separation = 14
 layout_mode = 2
 text = "MULAI"
 
+[node name="TutorialButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=1400298807]
+layout_mode = 2
+text = "TUTORIAL"
+
+[node name="SettingsButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=499589683]
+layout_mode = 2
+text = "PENGATURAN"
+
 [node name="AboutButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=2020231475]
 layout_mode = 2
 text = "TENTANG"
@@ -204,6 +502,7 @@ text = "v1.0 · MIGRASIKAT"
 stream = ExtResource("2_iwbf0")
 
 [node name="FadeRect" type="ColorRect" parent="." unique_id=847131676]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

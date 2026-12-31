@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://dds0cj0213k0g"]
+
+[ext_resource type="Script" uid="uid://ohubgl2fhrl7" path="res://scenes/ui/WinScreen.cs" id="1_win"]
+[ext_resource type="FontFile" uid="uid://ckfewfphb6uid" path="res://assets/fonts/title.ttf" id="2_title"]
+[ext_resource type="FontFile" uid="uid://b3ct4dc7u83du" path="res://assets/fonts/ui.ttf" id="3_ui"]
+[ext_resource type="FontFile" uid="uid://l1haw1mnecvt" path="res://assets/fonts/mono.ttf" id="4_mono"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 34.0
+content_margin_top = 30.0
+content_margin_right = 34.0
+content_margin_bottom = 30.0
+bg_color = Color(0.0235, 0.0471, 0.0941, 0.902)
+border_width_left = 4
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1098, 0.1412, 0.2118, 0.9608)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.102, 0.1608, 0.2784, 0.9804)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0314, 0.0588, 0.1216, 0.8784)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2196)
+
+[node name="WinScreen" type="CanvasLayer" unique_id=684277682]
+process_mode = 3
+layer = 60
+script = ExtResource("1_win")
+TampilOtomatisUntukUji = true
+
+[node name="WinOverlay" type="Control" parent="." unique_id=221555441]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="WinOverlay" unique_id=190361179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196, 0.0392, 0.0902, 0.7216)
+
+[node name="Center" type="CenterContainer" parent="WinOverlay" unique_id=1776328451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="WinOverlay/Center" unique_id=2049279825]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Content" type="VBoxContainer" parent="WinOverlay/Center/Card" unique_id=1956515920]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BadgeLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=2083625376]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 13
+text = "■  TUGAS TERKUMPUL"
+
+[node name="TitleLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=1091588590]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 52
+text = "BERHASIL!"
+
+[node name="SubtitleLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=1522637886]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+text = "Level 1 selesai tepat waktu."
+autowrap_mode = 3
+
+[node name="InfoLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=1373121707]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 14
+text = "WAKTU  05:54   ·   TUGAS  1 / 1"
+
+[node name="Divider" type="ColorRect" parent="WinOverlay/Center/Card/Content" unique_id=1399535459]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.1412)
+
+[node name="NextButton" type="Button" parent="WinOverlay/Center/Card/Content" unique_id=932771118]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "LEVEL BERIKUTNYA"
+
+[node name="RetryButton" type="Button" parent="WinOverlay/Center/Card/Content" unique_id=1817486699]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "ULANG LEVEL"
+
+[node name="MainMenuButton" type="Button" parent="WinOverlay/Center/Card/Content" unique_id=142228820]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_ui")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "MENU UTAMA"
