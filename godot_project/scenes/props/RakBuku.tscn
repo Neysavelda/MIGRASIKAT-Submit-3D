@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cnf4kiacbsdvh"]
+
+[ext_resource type="PackedScene" uid="uid://bxwa8dhck0tab" path="res://assets/models/rak_buku_dosen.glb" id="1_n7tea"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1, 1.8, 0.5)
+
+[node name="RakBuku" type="StaticBody3D" unique_id=1151133096]
+
+[node name="rak_buku_dosen2" parent="." unique_id=697510524 instance=ExtResource("1_n7tea")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=431103192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_v8tw4")

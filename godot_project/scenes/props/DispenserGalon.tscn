@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bojumytvojihn"]
+
+[ext_resource type="PackedScene" uid="uid://dggs0fyojj4ws" path="res://assets/models/dispenser_galon.glb" id="1_i7ip0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(0.5, 1.5, 0.5)
+
+[node name="DispenserGalon" type="StaticBody3D" unique_id=1186206207]
+
+[node name="dispenser_galon2" parent="." unique_id=941399036 instance=ExtResource("1_i7ip0")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=210809357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_v8tw4")

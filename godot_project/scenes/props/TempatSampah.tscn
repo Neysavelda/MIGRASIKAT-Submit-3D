@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ece1kcvyi67f"]
+
+[ext_resource type="PackedScene" uid="uid://r7byy1duopfu" path="res://assets/models/tempat_sampah.glb" id="1_bdo0j"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v8tw4"]
+height = 0.7
+radius = 0.2
+
+[node name="TempatSampah" type="StaticBody3D" unique_id=1464978939]
+
+[node name="tempat_sampah2" parent="." unique_id=1170213212 instance=ExtResource("1_bdo0j")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=249772436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("CylinderShape3D_v8tw4")

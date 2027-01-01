@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dq2il5vrdwyp3"]
+
+[ext_resource type="PackedScene" uid="uid://sv4qio33bmoi" path="res://assets/models/meja_dosen.glb" id="1_wh4d1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.5, 1, 0.8)
+
+[node name="MejaDosen" type="StaticBody3D" unique_id=1620140626]
+
+[node name="meja_dosen2" parent="." unique_id=1039697144 instance=ExtResource("1_wh4d1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=339711157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_v8tw4")

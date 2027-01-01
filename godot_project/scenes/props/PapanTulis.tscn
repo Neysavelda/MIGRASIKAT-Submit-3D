@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cwtujj37uj2w7"]
+
+[ext_resource type="PackedScene" uid="uid://lxug18fyxb2y" path="res://assets/models/papan_tulis.glb" id="1_thmoy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.5, 1, 0.2)
+
+[node name="PapanTulis" type="StaticBody3D" unique_id=1090214733]
+
+[node name="papan_tulis2" parent="." unique_id=1734079 instance=ExtResource("1_thmoy")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=368215008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_v8tw4")

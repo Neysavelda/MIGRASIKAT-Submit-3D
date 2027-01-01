@@ -35,7 +35,7 @@ def add_box(name, loc, scale, mat, rot=(0, 0, 0)):
         p.use_smooth = False
     return obj
 
-mat_kayu = make_mat("Mat_KayuKursi", "#9B6E41", roughness=0.62, metallic=0.0)
+mat_kayu = make_mat("Mat_KayuKursi", "#C9A47C", roughness=0.62, metallic=0.0)
 mat_besi = make_mat("Mat_BesiKursi", "#26282B", roughness=0.48, metallic=0.40)
 
 parts = [

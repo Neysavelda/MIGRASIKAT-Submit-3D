@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bg0rym3sij7r6"]
+
+[ext_resource type="PackedScene" uid="uid://dtre03nshr0xa" path="res://assets/models/kardus_arsip.glb" id="1_ulkac"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(0.8, 0.7, 0.4)
+
+[node name="KardusArsip" type="StaticBody3D" unique_id=262541526]
+
+[node name="kardus_arsip2" parent="." unique_id=290598820 instance=ExtResource("1_ulkac")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1526214253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.046)
+shape = SubResource("BoxShape3D_v8tw4")
