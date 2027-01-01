@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://b7d3026uthqey" path="res://scenes/map/PintuUtama.tscn" id="2_3pmfa"]
 [ext_resource type="PackedScene" uid="uid://d24ml7hdnyw5b" path="res://scenes/map/PintuRuangan.tscn" id="3_f63h6"]
 [ext_resource type="PackedScene" uid="uid://dx1x7qk6o16cb" path="res://scenes/map/papan_ruang.tscn" id="4_f63h6"]
+[ext_resource type="PackedScene" uid="uid://cs3ksswn1t7ob" path="res://scenes/props/RakServer.tscn" id="5_6bdgf"]
+[ext_resource type="PackedScene" uid="uid://6xpasl5oa56d" path="res://scenes/props/LemariBesiDuaPintu.tscn" id="5_7ih02"]
+[ext_resource type="PackedScene" uid="uid://cmw125qj3jias" path="res://scenes/props/AparPemadam.tscn" id="5_a3gjp"]
+[ext_resource type="PackedScene" uid="uid://b7ben1fn1o8e8" path="res://scenes/props/PapanMading.tscn" id="6_a3gjp"]
+[ext_resource type="PackedScene" uid="uid://dq5deddmbvu6a" path="res://scenes/props/MejaServerLaptop.tscn" id="8_dgj8l"]
+[ext_resource type="PackedScene" uid="uid://bcmpb2hkyi8qm" path="res://scenes/map/Kursi Kantor.tscn" id="9_2yfwr"]
 
 [sub_resource type="Environment" id="Environment_subuh"]
 background_mode = 1
@@ -12,14 +18,11 @@ ambient_light_source = 2
 ambient_light_color = Color(0.172549, 0.243137, 0.345098, 1)
 ambient_light_energy = 0.35
 tonemap_mode = 3
-tonemap_exposure = 1.0
-tonemap_white = 1.0
 glow_enabled = true
 glow_intensity = 0.35
 glow_strength = 0.85
 glow_bloom = 0.08
 glow_blend_mode = 2
-glow_hdr_threshold = 1.0
 
 [node name="MainGedungKampus" type="Node3D" unique_id=1810101446]
 
@@ -198,40 +201,117 @@ text = "R-105"
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1202387041]
 transform = Transform3D(1, 0, 0, 0, 0.5420447, 0.8403497, 0, -0.8403497, 0.5420447, 21.773499, 18.117409, 38.658127)
 
-[node name="Pencahayaan" type="Node3D" parent="."]
+[node name="Pencahayaan" type="Node3D" parent="." unique_id=682950560]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Pencahayaan"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Pencahayaan" unique_id=1336178957]
 environment = SubResource("Environment_subuh")
 
-[node name="CahayaSubuh" type="DirectionalLight3D" parent="Pencahayaan"]
+[node name="CahayaSubuh" type="DirectionalLight3D" parent="Pencahayaan" unique_id=1157937929]
 transform = Transform3D(0.819152, 0.303949, -0.48642, 0, 0.848048, 0.529919, 0.573576, -0.434084, 0.69468, 0, 0, 0)
 light_color = Color(0.611765, 0.705882, 0.847059, 1)
 light_energy = 0.3
 shadow_enabled = true
 
-[node name="LampuMejaDosen1" type="OmniLight3D" parent="Pencahayaan"]
+[node name="LampuMejaDosen1" type="OmniLight3D" parent="Pencahayaan" unique_id=623931813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.35, 15)
 light_color = Color(1, 0.819608, 0.4, 1)
 light_energy = 2.2
-shadow_enabled = false
 omni_range = 6.5
 omni_attenuation = 1.5
 
-[node name="LampuMejaDosen2" type="OmniLight3D" parent="Pencahayaan"]
+[node name="LampuMejaDosen2" type="OmniLight3D" parent="Pencahayaan" unique_id=1348965765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.35, 5)
 light_color = Color(1, 0.819608, 0.4, 1)
 light_energy = 2.2
-shadow_enabled = false
 omni_range = 6.5
 omni_attenuation = 1.5
 
-[node name="LampuMejaDosen3" type="OmniLight3D" parent="Pencahayaan"]
+[node name="LampuMejaDosen3" type="OmniLight3D" parent="Pencahayaan" unique_id=673045908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.35, 25)
 light_color = Color(1, 0.819608, 0.4, 1)
 light_energy = 2.2
-shadow_enabled = false
 omni_range = 6.5
 omni_attenuation = 1.5
+
+[node name="Interior" type="Node3D" parent="." unique_id=1402747612]
+
+[node name="RuangServer" type="Node3D" parent="Interior" unique_id=348212373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.21164)
+
+[node name="AparPemadam" parent="Interior/RuangServer" unique_id=552430436 instance=ExtResource("5_a3gjp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.7444773, 0.2, 4.5)
+
+[node name="LemariBesiDuaPintu" parent="Interior/RuangServer" unique_id=521988256 instance=ExtResource("5_7ih02")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5882235, 0, 6.200001)
+
+[node name="PapanMading" parent="Interior/RuangServer" unique_id=1474768012 instance=ExtResource("6_a3gjp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.797, 0.8, 8)
+
+[node name="GroupServer1" type="Node3D" parent="Interior/RuangServer" unique_id=1963424344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 7.2)
+
+[node name="RakServer" parent="Interior/RuangServer/GroupServer1" unique_id=1115876541 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.79999924)
+
+[node name="RakServer2" parent="Interior/RuangServer/GroupServer1" unique_id=2146257021 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.10000038)
+
+[node name="RakServer3" parent="Interior/RuangServer/GroupServer1" unique_id=2113838022 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1)
+
+[node name="GroupServer4" type="Node3D" parent="Interior/RuangServer" unique_id=1113587153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3.2)
+
+[node name="RakServer" parent="Interior/RuangServer/GroupServer4" unique_id=935024026 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.79999924)
+
+[node name="RakServer2" parent="Interior/RuangServer/GroupServer4" unique_id=1479302240 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.10000038)
+
+[node name="RakServer3" parent="Interior/RuangServer/GroupServer4" unique_id=1353793820 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1)
+
+[node name="GroupServer2" type="Node3D" parent="Interior/RuangServer" unique_id=1920177938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 7.2)
+
+[node name="RakServer" parent="Interior/RuangServer/GroupServer2" unique_id=685019474 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.79999924)
+
+[node name="RakServer2" parent="Interior/RuangServer/GroupServer2" unique_id=1900482706 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.10000038)
+
+[node name="RakServer3" parent="Interior/RuangServer/GroupServer2" unique_id=664284357 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1)
+
+[node name="GroupServer5" type="Node3D" parent="Interior/RuangServer" unique_id=185651755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3.2)
+
+[node name="RakServer" parent="Interior/RuangServer/GroupServer5" unique_id=1556993844 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.79999924)
+
+[node name="RakServer2" parent="Interior/RuangServer/GroupServer5" unique_id=17508747 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.10000038)
+
+[node name="RakServer3" parent="Interior/RuangServer/GroupServer5" unique_id=729705441 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1)
+
+[node name="GroupServer3" type="Node3D" parent="Interior/RuangServer" unique_id=1647942328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3.2)
+
+[node name="RakServer" parent="Interior/RuangServer/GroupServer3" unique_id=1500013119 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.79999924)
+
+[node name="RakServer2" parent="Interior/RuangServer/GroupServer3" unique_id=14682091 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.10000038)
+
+[node name="RakServer3" parent="Interior/RuangServer/GroupServer3" unique_id=1330268141 instance=ExtResource("5_6bdgf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1)
+
+[node name="MejaServerLaptop" parent="Interior/RuangServer" unique_id=1286563489 instance=ExtResource("8_dgj8l")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.065, 0, 8)
+
+[node name="KursiKantor" parent="Interior/RuangServer" unique_id=298491979 instance=ExtResource("9_2yfwr")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 7, 0, 8)
 
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]

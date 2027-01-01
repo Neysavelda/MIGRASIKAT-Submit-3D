@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cmw125qj3jias"]
+
+[ext_resource type="PackedScene" uid="uid://bnnhxxcgkxljo" path="res://assets/models/apar_pemadam.glb" id="1_d46g6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(0.5, 0.8, 0.25)
+
+[node name="AparPemadam" type="StaticBody3D" unique_id=552430436]
+
+[node name="apar_pemadam2" parent="." unique_id=845433205 instance=ExtResource("1_d46g6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2129610227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_v8tw4")

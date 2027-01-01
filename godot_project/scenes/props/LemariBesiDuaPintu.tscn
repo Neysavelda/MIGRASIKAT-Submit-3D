@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://6xpasl5oa56d"]
+
+[ext_resource type="PackedScene" uid="uid://cs1xy8vghq602" path="res://assets/models/lemari_besi_2_pintu.glb" id="1_2r710"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.1, 2, 0.5)
+
+[node name="LemariBesiDuaPintu" type="StaticBody3D" unique_id=521988256]
+
+[node name="lemari_besi_2_pintu2" parent="." unique_id=42894498 instance=ExtResource("1_2r710")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1731840432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_v8tw4")

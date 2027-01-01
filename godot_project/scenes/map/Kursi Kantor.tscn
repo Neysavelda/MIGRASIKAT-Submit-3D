@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bcmpb2hkyi8qm"]
+
+[ext_resource type="PackedScene" uid="uid://iqd6av047u3y" path="res://assets/models/kursi_kantor.glb" id="1_00afe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_et3qm"]
+size = Vector3(0.5, 1, 0.5)
+
+[node name="KursiKantor" type="StaticBody3D" unique_id=298491979]
+
+[node name="kursi_kantor2" parent="." unique_id=1662249858 instance=ExtResource("1_00afe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110379756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_et3qm")
