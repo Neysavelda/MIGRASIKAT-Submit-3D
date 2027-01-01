@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://sbdpnjlsn27h"]
+
+[ext_resource type="PackedScene" uid="uid://b40w2t1vrctdj" path="res://assets/models/bangku_tunggu.glb" id="1_3e2i4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.3, 0.8, 0.5)
+
+[node name="BangkuTunggu" type="StaticBody3D" unique_id=247850598]
+
+[node name="bangku_tunggu2" parent="." unique_id=1450190638 instance=ExtResource("1_3e2i4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197513412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_v8tw4")

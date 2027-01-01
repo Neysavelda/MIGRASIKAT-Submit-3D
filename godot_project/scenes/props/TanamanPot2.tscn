@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ctcre2n4gu5n2"]
+
+[ext_resource type="PackedScene" uid="uid://bcgwdgg8bre4m" path="res://assets/models/planter_box_kotak.glb" id="1_uf2i1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.3, 0.6, 0.7)
+
+[node name="TanamanPot2" type="StaticBody3D" unique_id=1196293368]
+
+[node name="planter_box_kotak2" parent="." unique_id=570465890 instance=ExtResource("1_uf2i1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=552645744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_v8tw4")

@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://cid8xc17u7vqd" path="res://scenes/props/KursiDosenBiru.tscn" id="24_53igf"]
 [ext_resource type="PackedScene" uid="uid://b6t02lr1igqv1" path="res://scenes/props/RakGudang.tscn" id="25_bv1wr"]
 [ext_resource type="PackedScene" uid="uid://0fli7h2glyr" path="res://scenes/props/KardusTerbuka.tscn" id="26_tjgbe"]
+[ext_resource type="PackedScene" uid="uid://ctcre2n4gu5n2" path="res://scenes/props/TanamanPot2.tscn" id="27_0y4xj"]
+[ext_resource type="PackedScene" uid="uid://sbdpnjlsn27h" path="res://scenes/props/BangkuTunggu.tscn" id="27_va8dm"]
+[ext_resource type="PackedScene" uid="uid://beeharcdrdxie" path="res://scenes/props/MejaBelajar.tscn" id="28_va8dm"]
 
 [sub_resource type="Environment" id="Environment_subuh"]
 background_mode = 1
@@ -750,6 +753,54 @@ transform = Transform3D(0.46792984, 0, -0.88376564, 0, 1, 0, 0.88376564, 0, 0.46
 
 [node name="KardusTerbuka3" parent="Interior/RuangGudang" unique_id=681991413 instance=ExtResource("26_tjgbe")]
 transform = Transform3D(0.46792984, 0, -0.88376564, 0, 1, 0, 0.88376564, 0, 0.46792984, 0.5666733, 0, 4.679243)
+
+[node name="RuangTengah" type="Node3D" parent="Interior" unique_id=91130876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.179617, 0, 6.019562)
+
+[node name="BangkuTunggu" parent="Interior/RuangTengah" unique_id=247850598 instance=ExtResource("27_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5703373, 0, 12)
+
+[node name="BangkuTunggu2" parent="Interior/RuangTengah" unique_id=1301231273 instance=ExtResource("27_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.585579, 0, 12)
+
+[node name="BangkuTunggu3" parent="Interior/RuangTengah" unique_id=987409561 instance=ExtResource("27_va8dm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5703373, 0, 6)
+
+[node name="BangkuTunggu4" parent="Interior/RuangTengah" unique_id=587111369 instance=ExtResource("27_va8dm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.585579, 0, 6)
+
+[node name="TanamanPot1" type="Node3D" parent="Interior/RuangTengah" unique_id=1785958895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 9)
+
+[node name="TanamanPot2" parent="Interior/RuangTengah/TanamanPot1" unique_id=1196293368 instance=ExtResource("27_0y4xj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="TanamanPot3" parent="Interior/RuangTengah/TanamanPot1" unique_id=453503811 instance=ExtResource("27_0y4xj")]
+
+[node name="TanamanPot4" parent="Interior/RuangTengah/TanamanPot1" unique_id=1127058590 instance=ExtResource("27_0y4xj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="SetMejaBelajar1" type="Node3D" parent="Interior/RuangTengah" unique_id=1024571844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 3)
+
+[node name="MejaBelajar" parent="Interior/RuangTengah/SetMejaBelajar1" unique_id=1929528234 instance=ExtResource("28_va8dm")]
+
+[node name="MejaBelajar3" parent="Interior/RuangTengah/SetMejaBelajar1" unique_id=1478138246 instance=ExtResource("28_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+
+[node name="MejaBelajar2" parent="Interior/RuangTengah/SetMejaBelajar1" unique_id=634100051 instance=ExtResource("28_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+
+[node name="SetMejaBelajar2" type="Node3D" parent="Interior/RuangTengah" unique_id=1054855974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 15)
+
+[node name="MejaBelajar" parent="Interior/RuangTengah/SetMejaBelajar2" unique_id=2079992264 instance=ExtResource("28_va8dm")]
+
+[node name="MejaBelajar3" parent="Interior/RuangTengah/SetMejaBelajar2" unique_id=543817363 instance=ExtResource("28_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+
+[node name="MejaBelajar2" parent="Interior/RuangTengah/SetMejaBelajar2" unique_id=1223269804 instance=ExtResource("28_va8dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
 
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]
