@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b6t02lr1igqv1"]
+
+[ext_resource type="PackedScene" uid="uid://dkwx4ffun67sh" path="res://assets/models/rak_gudang_box.glb" id="1_601ud"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(1.3, 1.75, 1)
+
+[node name="RakGudang" type="StaticBody3D" unique_id=2105173773]
+
+[node name="rak_gudang_box2" parent="." unique_id=618099276 instance=ExtResource("1_601ud")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130632298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_v8tw4")

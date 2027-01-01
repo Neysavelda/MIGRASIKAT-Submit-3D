@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://b2ff8qm5350sf" path="res://scenes/props/KursiDosenOranye.tscn" id="19_u2qmx"]
 [ext_resource type="PackedScene" uid="uid://bqecvhcgmr3k0" path="res://scenes/props/KursiDosenHijau.tscn" id="20_2ruyy"]
 [ext_resource type="PackedScene" uid="uid://c186t3gf6vrx2" path="res://scenes/props/KardusTertutup.tscn" id="22_bv1wr"]
+[ext_resource type="PackedScene" uid="uid://cid8xc17u7vqd" path="res://scenes/props/KursiDosenBiru.tscn" id="24_53igf"]
+[ext_resource type="PackedScene" uid="uid://b6t02lr1igqv1" path="res://scenes/props/RakGudang.tscn" id="25_bv1wr"]
+[ext_resource type="PackedScene" uid="uid://0fli7h2glyr" path="res://scenes/props/KardusTerbuka.tscn" id="26_tjgbe"]
 
 [sub_resource type="Environment" id="Environment_subuh"]
 background_mode = 1
@@ -463,6 +466,15 @@ transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46
 [node name="KertasTumpuk3" parent="Interior/RuangDosen2" unique_id=575684153 instance=ExtResource("17_w8uku")]
 transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 4.4113846, 0.0068491697, 0.6121453)
 
+[node name="KertasSatuLembar" parent="Interior/RuangDosen2" unique_id=887569908 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 3.2404516, 0.47237313, 4.0334125)
+
+[node name="KertasSatuLembar2" parent="Interior/RuangDosen2" unique_id=187646987 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 5.4148397, 0.47237313, 6.798098)
+
+[node name="KertasSatuLembar3" parent="Interior/RuangDosen2" unique_id=1593393424 instance=ExtResource("18_53igf")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.7360506, 0.013942361, 6.223533)
+
 [node name="MejaDosen1" type="Node3D" parent="Interior/RuangDosen2" unique_id=2085692976]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.8, 0, 3.051)
 
@@ -517,17 +529,227 @@ transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4
 [node name="TempatSampah" parent="Interior/RuangDosen2/MejaDosen3" unique_id=1781536513 instance=ExtResource("14_kwrqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
 
-[node name="KertasSatuLembar" parent="Interior/RuangDosen2" unique_id=887569908 instance=ExtResource("18_53igf")]
-transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 3.2404516, 0.47237313, 4.0334125)
-
-[node name="KertasSatuLembar2" parent="Interior/RuangDosen2" unique_id=187646987 instance=ExtResource("18_53igf")]
-transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 5.4148397, 0.47237313, 6.798098)
-
-[node name="KertasSatuLembar3" parent="Interior/RuangDosen2" unique_id=1593393424 instance=ExtResource("18_53igf")]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.7360506, 0.013942361, 6.223533)
-
 [node name="RuangDosen3" type="Node3D" parent="Interior" unique_id=1990256855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.07023, 0, 20.133013)
+
+[node name="MejaDosen1" type="Node3D" parent="Interior/RuangDosen3" unique_id=1678673573]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2, 0, 3.709)
+
+[node name="MejaDosen" parent="Interior/RuangDosen3/MejaDosen1" unique_id=1848099068 instance=ExtResource("11_v1b76")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.0004658699, 0, -4.7683716e-06)
+
+[node name="KursiDosenBiru" parent="Interior/RuangDosen3/MejaDosen1" unique_id=1513065886 instance=ExtResource("24_53igf")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -0.9185524, 0, 0.12349701)
+
+[node name="KursiBiasa" parent="Interior/RuangDosen3/MejaDosen1" unique_id=1546656556 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 1, 0, 0.4)
+
+[node name="KursiBiasa2" parent="Interior/RuangDosen3/MejaDosen1" unique_id=1995755559 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 1, 0, -0.4)
+
+[node name="TempatSampah" parent="Interior/RuangDosen3/MejaDosen1" unique_id=547836330 instance=ExtResource("14_kwrqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="MejaDosen2" type="Node3D" parent="Interior/RuangDosen3" unique_id=1893507904]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.8, 0, 8)
+
+[node name="MejaDosen" parent="Interior/RuangDosen3/MejaDosen2" unique_id=981362756 instance=ExtResource("11_v1b76")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.0004658699, 0, -4.7683716e-06)
+
+[node name="KursiKantor" parent="Interior/RuangDosen3/MejaDosen2" unique_id=57682654 instance=ExtResource("9_2yfwr")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, -0.9185524, 0, 0.12349701)
+
+[node name="KursiBiasa" parent="Interior/RuangDosen3/MejaDosen2" unique_id=1912764822 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(0.17364821, 0, 0.98480767, 0, 1, 0, -0.98480767, 0, 0.17364821, 0.9, 0, 0.4)
+
+[node name="KursiBiasa2" parent="Interior/RuangDosen3/MejaDosen2" unique_id=722164191 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0.9, 0, -0.4)
+
+[node name="TempatSampah" parent="Interior/RuangDosen3/MejaDosen2" unique_id=2124605148 instance=ExtResource("14_kwrqs")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0, 0, -1.2)
+
+[node name="MejaDosen3" type="Node3D" parent="Interior/RuangDosen3" unique_id=1692181831]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 6.2, 0, 7.647)
+
+[node name="MejaDosen" parent="Interior/RuangDosen3/MejaDosen3" unique_id=1872840232 instance=ExtResource("11_v1b76")]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -0.0004658699, 0, -4.7683716e-06)
+
+[node name="KursiKantor" parent="Interior/RuangDosen3/MejaDosen3" unique_id=1931511860 instance=ExtResource("9_2yfwr")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -0.9185524, 0, 0.12349701)
+
+[node name="KursiBiasa" parent="Interior/RuangDosen3/MejaDosen3" unique_id=1569484251 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(-0.17364818, 0, 0.98480767, 0, 1, 0, -0.98480767, 0, -0.17364818, 0.9, 0, -0.4)
+
+[node name="KursiBiasa2" parent="Interior/RuangDosen3/MejaDosen3" unique_id=239109342 instance=ExtResource("17_l1kjq")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 0.85, 0, 0.4)
+
+[node name="TempatSampah" parent="Interior/RuangDosen3/MejaDosen3" unique_id=1362079834 instance=ExtResource("14_kwrqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+
+[node name="DispenserGalon" parent="Interior/RuangDosen3" unique_id=1237508884 instance=ExtResource("13_7lyob")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.29725647, 0, 0.555048)
+
+[node name="TempatSampah" parent="Interior/RuangDosen3" unique_id=456958930 instance=ExtResource("14_kwrqs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.36624527, 0, 1.2689991)
+
+[node name="TanamanPot" parent="Interior/RuangDosen3" unique_id=1275939404 instance=ExtResource("16_l1kjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38039398, 0, 4.199999)
+
+[node name="RakBuku" parent="Interior/RuangDosen3" unique_id=1433240378 instance=ExtResource("12_14chb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.367733, 0, 5.099594)
+
+[node name="RakBuku3" parent="Interior/RuangDosen3" unique_id=1680131797 instance=ExtResource("12_14chb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.574, 0, 0.32100588)
+
+[node name="LemariBesiDuaPintu2" parent="Interior/RuangDosen3" unique_id=1701614523 instance=ExtResource("5_7ih02")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.418, 0, 9.1)
+
+[node name="LemariBesiDuaPintu3" parent="Interior/RuangDosen3" unique_id=829591784 instance=ExtResource("5_7ih02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.168495, 0, 0.32099915)
+
+[node name="PapanTulis" parent="Interior/RuangDosen3" unique_id=853127459 instance=ExtResource("14_14chb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.12150574, 0.6, 7.062523)
+
+[node name="KardusArsip2" parent="Interior/RuangDosen3" unique_id=2088479166 instance=ExtResource("15_kwrqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9944496, 0, 0.32494116)
+
+[node name="KardusTertutup" parent="Interior/RuangDosen3" unique_id=1146465698 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 5.7789383, 0, 0.5614891)
+
+[node name="KertasTumpuk" parent="Interior/RuangDosen3" unique_id=362826385 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 5.7789383, 0.34643388, 0.5614891)
+
+[node name="KertasTumpuk2" parent="Interior/RuangDosen3" unique_id=672144368 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 4.876608, 0.631976, 0.38152778)
+
+[node name="KertasTumpuk3" parent="Interior/RuangDosen3" unique_id=614242422 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 4.4113846, 0.0068491697, 0.6121453)
+
+[node name="KertasSatuLembar" parent="Interior/RuangDosen3" unique_id=257428806 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 3.24, 0, 4.033)
+
+[node name="KertasSatuLembar2" parent="Interior/RuangDosen3" unique_id=205321236 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 5.415, 0, 6.798)
+
+[node name="KertasSatuLembar3" parent="Interior/RuangDosen3" unique_id=2104577528 instance=ExtResource("18_53igf")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.7360506, 0.013942361, 6.223533)
+
+[node name="RuangGudang" type="Node3D" parent="Interior" unique_id=1986238038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.17515, 0, 0.12575841)
+
+[node name="RakGudang1" type="Node3D" parent="Interior/RuangGudang" unique_id=1269214516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.628, 0, 0.3)
+
+[node name="RakGudang" parent="Interior/RuangGudang/RakGudang1" unique_id=2105173773 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3095856, 0, 0)
+
+[node name="RakGudang3" parent="Interior/RuangGudang/RakGudang1" unique_id=1763933340 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9591064e-05, 0, 0)
+
+[node name="RakGudang4" parent="Interior/RuangGudang/RakGudang1" unique_id=104900249 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0073128, 0, 0.40534204)
+
+[node name="RakGudang5" parent="Interior/RuangGudang/RakGudang1" unique_id=1238218420 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0073128, 0, 1.7356601)
+
+[node name="RakGudang2" type="Node3D" parent="Interior/RuangGudang" unique_id=2113650038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.725, 0, 7.683)
+
+[node name="RakGudang5" parent="Interior/RuangGudang/RakGudang2" unique_id=1062409592 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.000289917, 0, -1.3475409)
+
+[node name="RakGudang6" parent="Interior/RuangGudang/RakGudang2" unique_id=849910061 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.000289917, 0, 0.00022888184)
+
+[node name="RakGudang7" parent="Interior/RuangGudang/RakGudang2" unique_id=1428084056 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.000289917, 0, 1.3673458)
+
+[node name="RakGudang8" parent="Interior/RuangGudang/RakGudang2" unique_id=919700997 instance=ExtResource("25_bv1wr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0070724, 0, -1.7249117)
+
+[node name="LemariBesiDuaPintu" parent="Interior/RuangGudang" unique_id=1344978973 instance=ExtResource("5_7ih02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1298752, 0, 0.3)
+
+[node name="LemariBesiDuaPintu2" parent="Interior/RuangGudang" unique_id=474365879 instance=ExtResource("5_7ih02")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.29314804, 0, 7.8689117)
+
+[node name="KardusArsip2" parent="Interior/RuangGudang" unique_id=1626380210 instance=ExtResource("15_kwrqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.434597, 0, 1.1058855)
+
+[node name="KardusArsip3" parent="Interior/RuangGudang" unique_id=380365653 instance=ExtResource("15_kwrqs")]
+transform = Transform3D(0.3374272, 0, -0.94135165, 0, 1, 0, 0.94135165, 0, 0.3374272, 3.8810806, 0, 6.977581)
+
+[node name="KardusArsip4" parent="Interior/RuangGudang" unique_id=518054509 instance=ExtResource("15_kwrqs")]
+transform = Transform3D(0.3374272, 0, -0.94135165, 0, 1, 0, 0.94135165, 0, 0.3374272, 7.204563, 0, 6.977581)
+
+[node name="KardusTertutup" parent="Interior/RuangGudang" unique_id=1096235414 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 7.2190857, 0, 1.3424335)
+
+[node name="KardusTertutup2" parent="Interior/RuangGudang" unique_id=395303066 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 3.507824, 0, 9.042041)
+
+[node name="KardusTertutup3" parent="Interior/RuangGudang" unique_id=1234955507 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.054078843, 0, 0.99853665, 0, 1, 0, -0.99853665, 0, 0.054078843, 3.507824, 0.33372343, 9.042041)
+
+[node name="KardusTertutup5" parent="Interior/RuangGudang" unique_id=446186997 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.79547346, 0, 0.60598844, 0, 1, 0, -0.60598844, 0, 0.79547346, 4.1213226, 0, 9.313767)
+
+[node name="KardusTertutup6" parent="Interior/RuangGudang" unique_id=1842625798 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.44931895, 0, 0.89337134, 0, 1, 0, -0.89337134, 0, 0.44931895, 4.1213226, 0.33372343, 9.313767)
+
+[node name="KardusTertutup4" parent="Interior/RuangGudang" unique_id=1232771036 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.507824, 0.6475129, 9.042041)
+
+[node name="KardusTertutup9" parent="Interior/RuangGudang" unique_id=1446449772 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.79547346, 0, 0.60598844, 0, 1, 0, -0.60598844, 0, 0.79547346, 5.482662, 0, 3.632776)
+
+[node name="KardusTertutup10" parent="Interior/RuangGudang" unique_id=478243045 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.44931895, 0, 0.89337134, 0, 1, 0, -0.89337134, 0, 0.44931895, 5.482662, 0.33372343, 3.632776)
+
+[node name="KertasTumpuk" parent="Interior/RuangGudang" unique_id=1432895270 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 7.2190857, 0.34643388, 1.3424335)
+
+[node name="KardusTertutup12" parent="Interior/RuangGudang" unique_id=1176243190 instance=ExtResource("22_bv1wr")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 7.2190857, 0, 5.9479284)
+
+[node name="KertasTumpuk4" parent="Interior/RuangGudang" unique_id=2069120196 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 7.2190857, 0.34643388, 5.9479284)
+
+[node name="KertasTumpuk2" parent="Interior/RuangGudang" unique_id=1110218638 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 6.3167534, 0.631976, 1.1624721)
+
+[node name="KertasTumpuk3" parent="Interior/RuangGudang" unique_id=451613826 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 5.851532, 0.0068491697, 1.3930897)
+
+[node name="KertasTumpuk5" parent="Interior/RuangGudang" unique_id=947366593 instance=ExtResource("17_w8uku")]
+transform = Transform3D(0.46792984, 0, 0.88376564, 0, 1, 0, -0.88376564, 0, 0.46792984, 6.812332, 0.0068491697, 7.6496944)
+
+[node name="KertasSatuLembar" parent="Interior/RuangGudang" unique_id=755754911 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 3.24, 0, 4.033)
+
+[node name="KertasSatuLembar2" parent="Interior/RuangGudang" unique_id=681113025 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 5.415, 0, 6.798)
+
+[node name="KertasSatuLembar3" parent="Interior/RuangGudang" unique_id=491013660 instance=ExtResource("18_53igf")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.7360506, 0.013942361, 6.223533)
+
+[node name="KertasSatuLembar5" parent="Interior/RuangGudang" unique_id=1333597179 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.67301255, 0, -0.73963106, 0, 1, 0, 0.73963106, 0, -0.67301255, 4.1786423, 0, 4.581814)
+
+[node name="KertasSatuLembar6" parent="Interior/RuangGudang" unique_id=2004740952 instance=ExtResource("18_53igf")]
+transform = Transform3D(-0.67301255, 0, -0.73963106, 0, 1, 0, 0.73963106, 0, -0.67301255, 4.499691, 0.013942361, 4.007347)
+
+[node name="KertasSatuLembar4" parent="Interior/RuangGudang" unique_id=397400783 instance=ExtResource("18_53igf")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 3.9323921, 0.013942361, 7.9251556)
+
+[node name="KardusTerbuka" parent="Interior/RuangGudang" unique_id=1023520097 instance=ExtResource("26_tjgbe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5558434, 0, 3.3207421)
+
+[node name="KardusTerbuka2" parent="Interior/RuangGudang" unique_id=1117498065 instance=ExtResource("26_tjgbe")]
+transform = Transform3D(0.46792984, 0, -0.88376564, 0, 1, 0, 0.88376564, 0, 0.46792984, 7.1321754, 0, 8.440631)
+
+[node name="KardusTerbuka3" parent="Interior/RuangGudang" unique_id=681991413 instance=ExtResource("26_tjgbe")]
+transform = Transform3D(0.46792984, 0, -0.88376564, 0, 1, 0, 0.88376564, 0, 0.46792984, 0.5666733, 0, 4.679243)
 
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]

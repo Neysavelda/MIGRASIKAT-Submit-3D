@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://0fli7h2glyr"]
+
+[ext_resource type="PackedScene" uid="uid://osywfo1mce6f" path="res://assets/models/kardus_terbuka.glb" id="1_mn4k1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="KardusTerbuka" type="StaticBody3D" unique_id=1023520097]
+
+[node name="kardus_terbuka2" parent="." unique_id=1321078853 instance=ExtResource("1_mn4k1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=112729359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_v8tw4")
