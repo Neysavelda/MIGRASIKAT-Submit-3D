@@ -2,13 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://ba12yolcbahuo" path="res://assets/models/kertas_selembar.glb" id="1_f8fy1"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v8tw4"]
-size = Vector3(0.2, 0.03, 0.3)
-
 [node name="KertasSatuLembar" type="StaticBody3D" unique_id=253135100]
 
 [node name="kertas_selembar2" parent="." unique_id=510544968 instance=ExtResource("1_f8fy1")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1248921234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
-shape = SubResource("BoxShape3D_v8tw4")
