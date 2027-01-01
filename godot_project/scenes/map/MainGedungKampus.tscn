@@ -29,6 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://ctcre2n4gu5n2" path="res://scenes/props/TanamanPot2.tscn" id="27_0y4xj"]
 [ext_resource type="PackedScene" uid="uid://sbdpnjlsn27h" path="res://scenes/props/BangkuTunggu.tscn" id="27_va8dm"]
 [ext_resource type="PackedScene" uid="uid://beeharcdrdxie" path="res://scenes/props/MejaBelajar.tscn" id="28_va8dm"]
+[ext_resource type="PackedScene" uid="uid://btm0jnw504yc6" path="res://scenes/props/Keset.tscn" id="30_88qhq"]
+[ext_resource type="PackedScene" uid="uid://cuy0wx5v8fevk" path="res://scenes/props/LokerSembunyi.tscn" id="31_jp0h8"]
+[ext_resource type="PackedScene" uid="uid://cqw3aai81mowo" path="res://scenes/props/KerucutJalan.tscn" id="32_q6t63"]
 
 [sub_resource type="Environment" id="Environment_subuh"]
 background_mode = 1
@@ -801,6 +804,114 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
 
 [node name="MejaBelajar2" parent="Interior/RuangTengah/SetMejaBelajar2" unique_id=1223269804 instance=ExtResource("28_va8dm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+
+[node name="Koridor" type="Node3D" parent="Interior" unique_id=529169363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.021865, 0, 0)
+
+[node name="Keset" parent="Interior/Koridor" unique_id=975879774 instance=ExtResource("30_88qhq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.44455528, 0, 23.008)
+
+[node name="Keset2" parent="Interior/Koridor" unique_id=945740257 instance=ExtResource("30_88qhq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.445, 0, 13)
+
+[node name="Keset3" parent="Interior/Koridor" unique_id=593923531 instance=ExtResource("30_88qhq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.445, 0, 3)
+
+[node name="Keset4" parent="Interior/Koridor" unique_id=100527979 instance=ExtResource("30_88qhq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.526855, 0, 3)
+
+[node name="Keset5" parent="Interior/Koridor" unique_id=139042297 instance=ExtResource("30_88qhq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.527, 0, 23)
+
+[node name="AparPemadam" parent="Interior/Koridor" unique_id=1428363840 instance=ExtResource("5_a3gjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.4, 0.271)
+
+[node name="AparPemadam2" parent="Interior/Koridor" unique_id=1667614814 instance=ExtResource("5_a3gjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.45, 0.4, 0.271)
+
+[node name="AparPemadam3" parent="Interior/Koridor" unique_id=26277849 instance=ExtResource("5_a3gjp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.70057, 0.4, 25.639757)
+
+[node name="AparPemadam4" parent="Interior/Koridor" unique_id=1314596587 instance=ExtResource("5_a3gjp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.22109318, 0.4, 25.639757)
+
+[node name="PapanMading" parent="Interior/Koridor" unique_id=599828025 instance=ExtResource("6_a3gjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.6, 0.195)
+
+[node name="PapanMading2" parent="Interior/Koridor" unique_id=2145427496 instance=ExtResource("6_a3gjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.6, 0.195)
+
+[node name="TanamanPot" parent="Interior/Koridor" unique_id=625119286 instance=ExtResource("16_l1kjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="TanamanPot3" parent="Interior/Koridor" unique_id=1867327209 instance=ExtResource("16_l1kjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 29.5)
+
+[node name="TanamanPot2" parent="Interior/Koridor" unique_id=1245550745 instance=ExtResource("16_l1kjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 0.5)
+
+[node name="TanamanPot4" parent="Interior/Koridor" unique_id=1957237226 instance=ExtResource("16_l1kjq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 29.5)
+
+[node name="LokerSembunyi1" type="Node3D" parent="Interior/Koridor" unique_id=1042889052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.26, 0, 0.428)
+
+[node name="LokerSembunyi" parent="Interior/Koridor/LokerSembunyi1" unique_id=1943328054 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7456207, 0, 0)
+
+[node name="LokerSembunyi2" parent="Interior/Koridor/LokerSembunyi1" unique_id=1602205418 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0043792725, 0, 0)
+
+[node name="LokerSembunyi3" parent="Interior/Koridor/LokerSembunyi1" unique_id=182805630 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4956207, 0, 0)
+
+[node name="LokerSembunyi2" type="Node3D" parent="Interior/Koridor" unique_id=2081240924]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.526096, 0, 19.596853)
+
+[node name="LokerSembunyi" parent="Interior/Koridor/LokerSembunyi2" unique_id=455692981 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7456207, 0, 0)
+
+[node name="LokerSembunyi2" parent="Interior/Koridor/LokerSembunyi2" unique_id=357168188 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0043792725, 0, 0)
+
+[node name="LokerSembunyi3" parent="Interior/Koridor/LokerSembunyi2" unique_id=1813857680 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4956207, 0, 0)
+
+[node name="LokerSembunyi3" type="Node3D" parent="Interior/Koridor" unique_id=535231246]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.526096, 0, 9.656327)
+
+[node name="LokerSembunyi" parent="Interior/Koridor/LokerSembunyi3" unique_id=1870461467 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7456207, 0, 0)
+
+[node name="LokerSembunyi2" parent="Interior/Koridor/LokerSembunyi3" unique_id=424917187 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0043792725, 0, 0)
+
+[node name="LokerSembunyi3" parent="Interior/Koridor/LokerSembunyi3" unique_id=1969367328 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4956207, 0, 0)
+
+[node name="LokerSembunyi4" type="Node3D" parent="Interior/Koridor" unique_id=1944073671]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.38315678, 0, 17.165)
+
+[node name="LokerSembunyi" parent="Interior/Koridor/LokerSembunyi4" unique_id=510433297 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7456207, 0, 0)
+
+[node name="LokerSembunyi2" parent="Interior/Koridor/LokerSembunyi4" unique_id=1456816835 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0043792725, 0, 0)
+
+[node name="LokerSembunyi3" parent="Interior/Koridor/LokerSembunyi4" unique_id=940438942 instance=ExtResource("31_jp0h8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4956207, 0, 0)
+
+[node name="KardusArsip4" parent="Interior/Koridor" unique_id=184192995 instance=ExtResource("15_kwrqs")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.50951, 0, 10.560423)
+
+[node name="AreaLuar" type="Node3D" parent="Interior" unique_id=528737540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30.260082)
+
+[node name="KerucutJalan" parent="Interior/AreaLuar" unique_id=1131907926 instance=ExtResource("32_q6t63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.72384, 0, 0.29011154)
+
+[node name="KerucutJalan2" parent="Interior/AreaLuar" unique_id=2044833905 instance=ExtResource("32_q6t63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.302254, 0, 0.29011154)
 
 [editable path="Pintu/PintuUtama"]
 [editable path="Pintu/PintuRuangan1"]

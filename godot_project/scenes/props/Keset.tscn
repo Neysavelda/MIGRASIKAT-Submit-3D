@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btm0jnw504yc6"]
+
+[ext_resource type="PackedScene" uid="uid://cqufr2m566cs8" path="res://assets/models/keset_pintu.glb" id="1_ajioo"]
+
+[node name="Keset" type="StaticBody3D" unique_id=975879774]
+
+[node name="keset_pintu" parent="." unique_id=346597897 instance=ExtResource("1_ajioo")]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cqw3aai81mowo"]
+
+[ext_resource type="PackedScene" uid="uid://b165bqkpd7rja" path="res://assets/models/kerucut_jalan.glb" id="1_su681"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_et3qm"]
+height = 0.6
+radius = 0.2
+
+[node name="KerucutJalan" type="StaticBody3D" unique_id=1131907926]
+
+[node name="kerucut_jalan2" parent="." unique_id=652898923 instance=ExtResource("1_su681")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1913845301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("CylinderShape3D_et3qm")
