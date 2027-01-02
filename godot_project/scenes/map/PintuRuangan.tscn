@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d24ml7hdnyw5b"]
 
+[ext_resource type="Script" uid="uid://ccqeh2n6dctm7" path="res://scripts/PintuOtomatis.cs" id="1_mbtsk"]
 [ext_resource type="PackedScene" uid="uid://ckcmae6vdrk0w" path="res://assets/models/pintu_ruangan.glb" id="2_giaef"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b1sgt"]
@@ -11,7 +12,14 @@ size = Vector3(0.4, 2.8, 0.3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_cmecl"]
 size = Vector3(1.2, 2.2, 0.15)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_y0rii"]
+size = Vector3(2.4, 1.9, 0.55)
+
 [node name="PintuRuangan" type="Node3D" unique_id=1135410403]
+script = ExtResource("1_mbtsk")
+DurasiBuka = 0.18
+DurasiTutup = 0.3
+JedaTutup = 0.6
 
 [node name="Model" parent="." unique_id=258007545 instance=ExtResource("2_giaef")]
 
@@ -32,3 +40,16 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="PenghalangDaun" unique_id=1665614823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_cmecl")
+
+[node name="SensorPintu" type="Area3D" parent="." unique_id=565116389]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SensorPintu" unique_id=1601429256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_y0rii")
+
+[node name="TimerTutup" type="Timer" parent="." unique_id=708784738]
+one_shot = true
+
+[editable path="Model"]

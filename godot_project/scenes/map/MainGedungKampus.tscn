@@ -914,11 +914,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.72384, 0, 0.29011154)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.302254, 0, 0.29011154)
 
 [editable path="Pintu/PintuUtama"]
+[editable path="Pintu/PintuUtama/Model"]
 [editable path="Pintu/PintuRuangan1"]
+[editable path="Pintu/PintuRuangan1/Model"]
 [editable path="Pintu/PintuDosen1"]
+[editable path="Pintu/PintuDosen1/Model"]
 [editable path="Pintu/PintuDosen2"]
+[editable path="Pintu/PintuDosen2/Model"]
 [editable path="Pintu/PintuRuangan2"]
+[editable path="Pintu/PintuRuangan2/Model"]
 [editable path="Pintu/PintuDosen3"]
+[editable path="Pintu/PintuDosen3/Model"]
 [editable path="PapanRuangan/PapanRuangTU1"]
 [editable path="PapanRuangan/PapanRuangGuru21"]
 [editable path="PapanRuangan/PapanRuangGuru1"]
