@@ -56,7 +56,6 @@ border_color = Color(1, 1, 1, 0.2196)
 process_mode = 3
 layer = 60
 script = ExtResource("1_win")
-TampilOtomatisUntukUji = true
 
 [node name="WinOverlay" type="Control" parent="." unique_id=221555441]
 layout_mode = 3
@@ -107,7 +106,8 @@ theme_override_fonts/font = ExtResource("2_title")
 theme_override_font_sizes/font_size = 52
 text = "BERHASIL!"
 
-[node name="SubtitleLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=1522637886]
+[node name="SubtitleLabel" type="Label" parent="WinOverlay/Center/Card/Content" unique_id=1292164818]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
 theme_override_fonts/font = ExtResource("3_ui")
