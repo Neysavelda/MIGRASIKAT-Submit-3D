@@ -9,7 +9,7 @@ public partial class IntroCutscene : Control
 	[Export] public float DurasiFade = 0.5f;
 	[Export] public float DurasiAlarm = 3.0f;
 	[Export] public int StopAlarmDiSlide = 1;
-	[Export(PropertyHint.File, "*.tscn")] public string NextScenePath = "";
+	[Export(PropertyHint.File, "*.tscn")] public string NextScenePath = "res://scenes/levels/Level1.tscn";
 
 	private TextureRect _slideImage;
 	private Label _subtitleLabel;

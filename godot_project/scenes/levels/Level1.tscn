@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c6g4lpog8uyia"]
+
+[ext_resource type="PackedScene" uid="uid://bhhrfp2lbblnr" path="res://scenes/levels/BaseLevel.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ncwtiqpc2p3o" path="res://scenes/satpam/Satpam.tscn" id="2_satpam"]
+
+[node name="Level1" unique_id=1504655384 instance=ExtResource("1_base")]
+NextLevelScenePath = "res://scenes/levels/Level2.tscn"
+SpawnPointPath = NodePath("NavigationRegion3D/MainGedungKampus/SpawnPoints/Spawn_Level1")
+ResetPointPath = NodePath("NavigationRegion3D/MainGedungKampus/ResetPoints/Reset_Level1")
+
+[node name="SatpamA_L1" parent="SatpamContainer" parent_id_path=PackedInt32Array(1316838193) index="0" unique_id=243635523 node_paths=PackedStringArray("NavAgent", "WaypointsContainer") instance=ExtResource("2_satpam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 33)
+NavAgent = NodePath("NavigationAgent3D")
+WaypointsContainer = NodePath("../../NavigationRegion3D/MainGedungKampus/PatrolWaypoints/SatpamA_L1")
+
+[node name="SatpamB1" parent="SatpamContainer" parent_id_path=PackedInt32Array(1316838193) index="1" unique_id=1768454152 node_paths=PackedStringArray("NavAgent", "WaypointsContainer") instance=ExtResource("2_satpam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 3)
+NavAgent = NodePath("NavigationAgent3D")
+WaypointsContainer = NodePath("../../NavigationRegion3D/MainGedungKampus/PatrolWaypoints/SatpamB1")
+
+[node name="FlashlightArea" parent="SatpamContainer/SatpamB1/Visual/senter_satpam2" parent_id_path=PackedInt32Array(1768454152, 64482052) index="2" unique_id=577614128]
+Tipe = 1
+
+[node name="SatpamB2" parent="SatpamContainer" parent_id_path=PackedInt32Array(1316838193) index="2" unique_id=979813964 node_paths=PackedStringArray("NavAgent", "WaypointsContainer") instance=ExtResource("2_satpam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 13)
+NavAgent = NodePath("NavigationAgent3D")
+WaypointsContainer = NodePath("../../NavigationRegion3D/MainGedungKampus/PatrolWaypoints/SatpamB2")
+
+[node name="FlashlightArea" parent="SatpamContainer/SatpamB2/Visual/senter_satpam2" parent_id_path=PackedInt32Array(979813964, 64482052) index="2" unique_id=577614128]
+Tipe = 1
+
+[node name="WinScreen" parent="." index="5" unique_id=1017914187]
+NextLevelScenePath = "res://scenes/levels/Level2.tscn"
+
+[editable path="NavigationRegion3D/MainGedungKampus"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuUtama"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuUtama/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuRuangan1"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuRuangan1/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen1"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen1/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen2"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen2/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuRuangan2"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuRuangan2/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen3"]
+[editable path="NavigationRegion3D/MainGedungKampus/Pintu/PintuDosen3/Model"]
+[editable path="NavigationRegion3D/MainGedungKampus/PapanRuangan/PapanRuangTU1"]
+[editable path="NavigationRegion3D/MainGedungKampus/PapanRuangan/PapanRuangGuru21"]
+[editable path="NavigationRegion3D/MainGedungKampus/PapanRuangan/PapanRuangGuru1"]
+[editable path="NavigationRegion3D/MainGedungKampus/PapanRuangan/PapanRuangTU2"]
+[editable path="NavigationRegion3D/MainGedungKampus/PapanRuangan/PapanRuangGuru3"]
+[editable path="SatpamContainer/SatpamA_L1"]
+[editable path="SatpamContainer/SatpamB1"]
+[editable path="SatpamContainer/SatpamB2"]

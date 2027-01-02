@@ -15,6 +15,10 @@ run/main_scene="uid://4tsvfk6i5xke"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cw70gcj7iyeqg"
+
 [display]
 
 window/stretch/mode="canvas_items"

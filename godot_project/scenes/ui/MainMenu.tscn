@@ -7,45 +7,78 @@
 [ext_resource type="FontFile" uid="uid://b3ct4dc7u83du" path="res://assets/fonts/ui.ttf" id="4_ui"]
 [ext_resource type="FontFile" uid="uid://l1haw1mnecvt" path="res://assets/fonts/mono.ttf" id="5_mono"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw0cd"]
-bg_color = Color(0.050980393, 0.08235294, 0.14901961, 0.8627451)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="Gradient" id="Gradient_left"]
+offsets = PackedFloat32Array(0, 0.28, 0.56, 1)
+colors = PackedColorArray(0.02, 0.04, 0.09, 0.9, 0.02, 0.04, 0.09, 0.62, 0.02, 0.04, 0.09, 0.12, 0.02, 0.04, 0.09, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_left"]
+gradient = SubResource("Gradient_left")
+width = 512
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_sharp"]
 content_margin_left = 24.0
 content_margin_top = 22.0
 content_margin_right = 24.0
 content_margin_bottom = 22.0
-bg_color = Color(0.0235, 0.0471, 0.0941, 0.902)
+bg_color = Color(0.024, 0.047, 0.094, 0.9)
 border_width_left = 3
 border_color = Color(1, 0.8157, 0.3608, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_card"]
+bg_color = Color(0.024, 0.047, 0.094, 0.9)
+border_width_left = 3
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_normal"]
+content_margin_left = 4.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_active"]
 content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_normal"]
+content_margin_left = 12.0
 content_margin_top = 10.0
-content_margin_right = 18.0
+content_margin_right = 12.0
 content_margin_bottom = 10.0
-bg_color = Color(0.0314, 0.0588, 0.1216, 0.8784)
+bg_color = Color(0.03, 0.06, 0.12, 0.84)
 border_width_left = 3
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.2196)
+border_color = Color(1, 1, 1, 0.22)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-content_margin_left = 18.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_hover"]
+content_margin_left = 12.0
 content_margin_top = 10.0
-content_margin_right = 18.0
+content_margin_right = 12.0
 content_margin_bottom = 10.0
-bg_color = Color(0.102, 0.1608, 0.2784, 0.9804)
+bg_color = Color(0.07, 0.12, 0.23, 0.94)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8157, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_pressed"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.09, 0.18, 0.95)
 border_width_left = 4
 border_width_top = 1
 border_width_right = 1
@@ -99,7 +132,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.023529412, 0.043137256, 0.08627451, 0.50980395)
+color = Color(0.02, 0.04, 0.09, 0.14)
+
+[node name="LeftGradient" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_left")
+expand_mode = 1
 
 [node name="ContentMargin" type="MarginContainer" parent="." unique_id=1840464495]
 layout_mode = 1
@@ -108,73 +152,116 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 60
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 60
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 64
 
 [node name="LevelPanel" type="VBoxContainer" parent="ContentMargin" unique_id=314248041]
 visible = false
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 24
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="LevelTitle" type="Label" parent="ContentMargin/LevelPanel" unique_id=1131312864]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 46
 text = "PILIH LEVEL"
-horizontal_alignment = 1
 
 [node name="LevelRow" type="HBoxContainer" parent="ContentMargin/LevelPanel" unique_id=55427119]
 layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
+theme_override_constants/separation = 12
 
 [node name="Level1Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=1625978927]
-custom_minimum_size = Vector2(160, 120)
+custom_minimum_size = Vector2(124, 84)
 layout_mode = 2
-text = "LEVEL 1
-"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_level_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "LEVEL 1"
 
 [node name="Level2Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=510250968]
-custom_minimum_size = Vector2(160, 120)
+custom_minimum_size = Vector2(124, 84)
 layout_mode = 2
-text = "LEVEL 2
-"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_level_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "LEVEL 2"
 
 [node name="Level3Button" type="Button" parent="ContentMargin/LevelPanel/LevelRow" unique_id=97938872]
-custom_minimum_size = Vector2(160, 120)
+custom_minimum_size = Vector2(124, 84)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_level_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "LEVEL 3"
 
 [node name="LevelStatusLabel" type="Label" parent="ContentMargin/LevelPanel" unique_id=41699988]
 layout_mode = 2
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 14
 
 [node name="LevelBackButton" type="Button" parent="ContentMargin/LevelPanel" unique_id=709001463]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "KEMBALI"
+alignment = 0
 
 [node name="AboutPanel" type="VBoxContainer" parent="ContentMargin" unique_id=1595592810]
 visible = false
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-theme_override_constants/separation = 24
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+alignment = 1
 
 [node name="AboutCard" type="PanelContainer" parent="ContentMargin/AboutPanel" unique_id=906527926]
-custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_jw0cd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_about_card")
 
 [node name="CardMargin" type="MarginContainer" parent="ContentMargin/AboutPanel/AboutCard" unique_id=2001649983]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 28
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
 
 [node name="AboutBox" type="VBoxContainer" parent="ContentMargin/AboutPanel/AboutCard/CardMargin" unique_id=1387029923]
 layout_mode = 2
@@ -182,13 +269,18 @@ theme_override_constants/separation = 14
 
 [node name="AboutTitle" type="Label" parent="ContentMargin/AboutPanel/AboutCard/CardMargin/AboutBox" unique_id=2021386526]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 36
 text = "TENTANG KAMI"
-horizontal_alignment = 1
 
 [node name="AboutBody" type="Label" parent="ContentMargin/AboutPanel/AboutCard/CardMargin/AboutBox" unique_id=154503016]
+custom_minimum_size = Vector2(390, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_constants/line_spacing = 4
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 15
 text = "Game stealth 3D tentang mahasiswa yang telat ngumpulin tugas dan harus nyelinap masuk kampus sambil menghindari patroli satpam.
 
 Tim Pengembang
@@ -197,11 +289,21 @@ Tugas Besar Komputer Grafik Praktik - 2026"
 autowrap_mode = 3
 
 [node name="AboutBackButton" type="Button" parent="ContentMargin/AboutPanel" unique_id=1563820210]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "KEMBALI"
+alignment = 0
 
 [node name="TutorialPanel" type="VBoxContainer" parent="ContentMargin" unique_id=2099634651]
 visible = false
@@ -239,6 +341,7 @@ theme_override_font_sizes/font_size = 14
 text = "WASD / PANAH"
 
 [node name="Desc1" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow1" unique_id=1691043934]
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
@@ -260,6 +363,7 @@ theme_override_font_sizes/font_size = 14
 text = "[E]"
 
 [node name="Desc2" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow2" unique_id=1958730618]
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
@@ -281,6 +385,7 @@ theme_override_font_sizes/font_size = 14
 text = "[ESC]"
 
 [node name="Desc3" type="Label" parent="ContentMargin/TutorialPanel/TutorialCard/TutorialBox/ControlRow3" unique_id=1026075254]
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
@@ -317,9 +422,9 @@ theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
 theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
 theme_override_fonts/font = ExtResource("4_ui")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "KEMBALI"
 alignment = 0
@@ -416,6 +521,7 @@ step = 0.05
 value = 1.0
 
 [node name="NoteLabel" type="Label" parent="ContentMargin/SettingsPanel/SettingsCard/SettingsBox" unique_id=1572007058]
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5529, 0.6, 0.702, 1)
 theme_override_fonts/font = ExtResource("5_mono")
@@ -433,73 +539,166 @@ theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
 theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
 theme_override_fonts/font = ExtResource("4_ui")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "KEMBALI"
 alignment = 0
 
 [node name="MenuPanel" type="VBoxContainer" parent="ContentMargin" unique_id=1227280084]
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 32
+size_flags_horizontal = 0
+theme_override_constants/separation = 34
 alignment = 1
 
 [node name="HeaderBox" type="VBoxContainer" parent="ContentMargin/MenuPanel" unique_id=216860032]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
+
+[node name="DeadlineBox" type="HBoxContainer" parent="ContentMargin/MenuPanel/HeaderBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DeadlineDot" type="ColorRect" parent="ContentMargin/MenuPanel/HeaderBox/DeadlineBox"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 0.8157, 0.3608, 1)
+
+[node name="ClockLabel" type="Label" parent="ContentMargin/MenuPanel/HeaderBox/DeadlineBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 1)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 17
+text = "23:57"
+
+[node name="HeaderDivider" type="ColorRect" parent="ContentMargin/MenuPanel/HeaderBox"]
+custom_minimum_size = Vector2(280, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.16)
 
 [node name="TitleLabel" type="Label" parent="ContentMargin/MenuPanel/HeaderBox" unique_id=2122349856]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.45)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 82
 text = "SUBMIT"
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="ContentMargin/MenuPanel/HeaderBox" unique_id=1974660555]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8156863, 0.36078432, 0.8039216)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9333, 0.9451, 0.9686, 0.9)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 16
 text = "Hindari satpam. Submit tepat waktu."
-horizontal_alignment = 1
 
 [node name="ButtonBox" type="VBoxContainer" parent="ContentMargin/MenuPanel" unique_id=2037734532]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 14
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
 
 [node name="StartButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=185111897]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "MULAI"
+alignment = 0
 
 [node name="TutorialButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=1400298807]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "TUTORIAL"
+alignment = 0
 
 [node name="SettingsButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=499589683]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "PENGATURAN"
+alignment = 0
 
 [node name="AboutButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=2020231475]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "TENTANG"
+alignment = 0
 
 [node name="QuitButton" type="Button" parent="ContentMargin/MenuPanel/ButtonBox" unique_id=287057261]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8157, 0.8431, 0.902, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8157, 0.3608, 1)
+theme_override_fonts/font = ExtResource("4_ui")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_active")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "KELUAR"
+alignment = 0
 
 [node name="FooterLabel" type="Label" parent="." unique_id=385355597]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 377.0
-offset_right = 1072.0
-offset_bottom = 400.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -44.0
+offset_right = 420.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.5529, 0.6, 0.702, 0.78)
+theme_override_fonts/font = ExtResource("5_mono")
+theme_override_font_sizes/font_size = 13
 text = "v1.0 · MIGRASIKAT"
 
 [node name="BgmAudio" type="AudioStreamPlayer" parent="." unique_id=753913309]
 stream = ExtResource("2_iwbf0")
+bus = &"BGM"
 
 [node name="FadeRect" type="ColorRect" parent="." unique_id=847131676]
 visible = false
